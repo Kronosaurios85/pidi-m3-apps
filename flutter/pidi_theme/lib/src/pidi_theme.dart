@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'pidi_colors.dart';
 import 'pidi_tokens.dart';

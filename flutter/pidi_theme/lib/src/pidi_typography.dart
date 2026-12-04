@@ -1,5 +1,5 @@
-// Generado desde tokens/pidi-tokens.json v1.0.0 con tools/generar_temas.py. No editar a mano.
-import 'package:flutter/material.dart';
+// Generado desde tokens/pidi-tokens.json v1.1.0 con tools/generar_temas.py. No editar a mano.
+import 'package:material_ui/material_ui.dart';
 
 /// Familia tipográfica PIDI. Android ya la trae; en iOS y web la app debe declarar
 /// Roboto en su pubspec.yaml (ver README del paquete).

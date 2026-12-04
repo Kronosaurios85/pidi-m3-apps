@@ -1,4 +1,4 @@
-// Generado desde tokens/pidi-tokens.json v1.0.0 con tools/generar_temas.py. No editar a mano.
+// Generado desde tokens/pidi-tokens.json v1.1.0 con tools/generar_temas.py. No editar a mano.
 
 /// Espaciado PIDI en múltiplos de 4 px lógicos.
 abstract final class PidiSpacing {

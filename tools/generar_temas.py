@@ -221,7 +221,7 @@ def dart():
     lerp_body = "\n".join(f"      {k}: Color.lerp({k}, other.{k}, t)!," for k in keys)
 
     write(DART_DIR / "pidi_colors.dart", f"""// {HEADER}
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 {scheme("pidiLightColorScheme", "light", light)}
 {scheme("pidiDarkColorScheme", "dark", dark)}
@@ -277,7 +277,7 @@ extension PidiColorsContext on BuildContext {{
         for k, v in TYPE.items()
     )
     write(DART_DIR / "pidi_typography.dart", f"""// {HEADER}
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Familia tipográfica PIDI. Android ya la trae; en iOS y web la app debe declarar
 /// Roboto en su pubspec.yaml (ver README del paquete).

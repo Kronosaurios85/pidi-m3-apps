@@ -1,16 +1,22 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'pidi_tokens.dart';
 
 /// Campo de texto PIDI: etiqueta fija arriba, caja de 40 px con esquinas de 4 px,
 /// borde de 2 px al recibir el foco y ayuda o error debajo.
 ///
-/// La etiqueta se anuncia junto con el campo en lectores de pantalla.
-class PidiTextField extends StatelessWidget {
+/// Accesibilidad: la etiqueta visible se oculta al lector de pantalla y se le da
+/// al campo como su nombre, así TalkBack y VoiceOver anuncian un solo elemento:
+/// «Correo electrónico, campo de texto», con su ayuda o su error.
+///
+/// La etiqueta se pinta de rojo tanto con [errorText] como cuando el [validator]
+/// de un [Form] devuelve un error.
+class PidiTextField extends StatefulWidget {
   const PidiTextField({
     super.key,
     required this.label,
     this.controller,
+    this.focusNode,
     this.initialValue,
     this.hintText,
     this.helperText,
@@ -19,6 +25,7 @@ class PidiTextField extends StatelessWidget {
     this.obscureText = false,
     this.keyboardType,
     this.textInputAction,
+    this.autofillHints,
     this.onChanged,
     this.onFieldSubmitted,
     this.validator,
@@ -26,6 +33,7 @@ class PidiTextField extends StatelessWidget {
 
   final String label;
   final TextEditingController? controller;
+  final FocusNode? focusNode;
   final String? initialValue;
   final String? hintText;
   final String? helperText;
@@ -34,48 +42,77 @@ class PidiTextField extends StatelessWidget {
   final bool obscureText;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
+  final Iterable<String>? autofillHints;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onFieldSubmitted;
   final FormFieldValidator<String>? validator;
 
   @override
+  State<PidiTextField> createState() => _PidiTextFieldState();
+}
+
+class _PidiTextFieldState extends State<PidiTextField> {
+  /// Último error que devolvió [PidiTextField.validator].
+  String? _errorDeValidacion;
+
+  String? _validar(String? valor) {
+    final error = widget.validator?.call(valor);
+    if (error != _errorDeValidacion) {
+      // El validator corre durante la construcción del Form: se repinta la etiqueta
+      // en el siguiente cuadro.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() => _errorDeValidacion = error);
+      });
+    }
+    return error;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final labelColor = errorText != null
+    final hayError = widget.errorText != null || _errorDeValidacion != null;
+    final labelColor = hayError
         ? cs.error
-        : enabled
+        : widget.enabled
             ? cs.onSurfaceVariant
             : cs.onSurface.withValues(alpha: 0.38);
 
-    // MergeSemantics une la etiqueta visible con el campo para TalkBack y VoiceOver.
-    return MergeSemantics(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: labelColor)),
-          const SizedBox(height: PidiSpacing.xxs),
-          TextFormField(
-            controller: controller,
-            initialValue: initialValue,
-            enabled: enabled,
-            obscureText: obscureText,
-            keyboardType: keyboardType,
-            textInputAction: textInputAction,
-            onChanged: onChanged,
-            onFieldSubmitted: onFieldSubmitted,
-            validator: validator,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ExcludeSemantics(
+          child: Text(
+            widget.label,
+            style: theme.textTheme.bodyMedium?.copyWith(color: labelColor),
+          ),
+        ),
+        const SizedBox(height: PidiSpacing.xxs),
+        Semantics(
+          label: widget.label,
+          child: TextFormField(
+            controller: widget.controller,
+            focusNode: widget.focusNode,
+            initialValue: widget.initialValue,
+            enabled: widget.enabled,
+            obscureText: widget.obscureText,
+            keyboardType: widget.keyboardType,
+            textInputAction: widget.textInputAction,
+            autofillHints: widget.autofillHints,
+            onChanged: widget.onChanged,
+            onFieldSubmitted: widget.onFieldSubmitted,
+            validator: widget.validator == null ? null : _validar,
             style: theme.textTheme.bodyLarge,
             decoration: InputDecoration(
-              hintText: hintText,
-              helperText: helperText,
-              errorText: errorText,
+              hintText: widget.hintText,
+              helperText: widget.helperText,
+              errorText: widget.errorText,
               constraints: const BoxConstraints(minHeight: PidiDimens.textFieldHeight),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

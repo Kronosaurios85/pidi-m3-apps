@@ -23,6 +23,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
@@ -119,7 +122,11 @@ fun PidiElevatedButton(
  * Campo de texto PIDI: etiqueta fija arriba, caja de 40 dp con esquinas de 4 dp,
  * borde de 2 dp al recibir el foco y texto de ayuda o error debajo.
  *
- * @param label etiqueta visible; también la lee TalkBack junto con el campo.
+ * Accesibilidad: la etiqueta visible se oculta a TalkBack y se le da al campo como su
+ * nombre, así se anuncia un solo elemento editable («Correo electrónico, campo de edición»).
+ * Con [isError], TalkBack anuncia también el error ([supportingText]).
+ *
+ * @param label etiqueta visible; también es el nombre del campo para TalkBack.
  * @param supportingText ayuda o mensaje de error que aparece debajo.
  */
 @Composable
@@ -152,17 +159,26 @@ fun PidiTextField(
     }
 
     Column(
-        modifier = modifier.semantics(mergeDescendants = true) {},
+        modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(PidiSpacing.xxs),
     ) {
-        Text(text = label, style = MaterialTheme.typography.bodyMedium, color = labelColor)
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = labelColor,
+            modifier = Modifier.clearAndSetSemantics {},
+        )
 
         BasicTextField(
             value = value,
             onValueChange = onValueChange,
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = PidiDimens.textFieldHeight),
+                .heightIn(min = PidiDimens.textFieldHeight)
+                .semantics {
+                    contentDescription = label
+                    if (isError) error(supportingText ?: "Error en $label")
+                },
             enabled = enabled,
             readOnly = readOnly,
             textStyle = MaterialTheme.typography.bodyLarge.copy(color = scheme.onSurface),
@@ -201,6 +217,8 @@ fun PidiTextField(
 
         if (supportingText != null) {
             Text(
+                // Con error, TalkBack ya lo anuncia desde el campo: no se repite aquí.
+                modifier = if (isError) Modifier.clearAndSetSemantics {} else Modifier,
                 text = supportingText,
                 style = MaterialTheme.typography.bodySmall,
                 color = if (isError) scheme.error else scheme.onSurfaceVariant,

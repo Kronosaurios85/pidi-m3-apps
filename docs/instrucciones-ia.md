@@ -8,7 +8,7 @@ Copia este archivo como `CLAUDE.md` (o como instrucciones del asistente que uses
 
 Esta app usa **PIDI Material 3**. El tema ya está instalado:
 - Jetpack Compose: módulo `pidi-theme`, paquete `mx.ine.pidi.theme`.
-- Flutter: paquete `pidi_theme`.
+- Flutter: paquete `pidi_theme`. Importa Material de `package:material_ui/material_ui.dart`, nunca de `package:flutter/material.dart` (obsoleto desde Flutter 3.47).
 
 ## Reglas obligatorias
 

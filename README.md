@@ -24,6 +24,9 @@ PidiTheme {
 
 **Flutter**
 ```dart
+import 'package:material_ui/material_ui.dart';
+import 'package:pidi_theme/pidi_theme.dart';
+
 MaterialApp(theme: PidiTheme.light, darkTheme: PidiTheme.dark, home: const MiPantalla());
 ```
 
@@ -41,12 +44,17 @@ Cada color en `pidi-tokens.json` indica su `origen`:
 - **pidi:** definido por PIDI o usado en la biblioteca XD.
 - **derivado:** calculado con las reglas de tono de Material 3 sobre las paletas PIDI. Diseño debe validarlo.
 
-El tema **Dark** completo es una propuesta derivada: PIDI no define tema oscuro.
+El tema **Dark** es una propuesta: PIDI no define tema oscuro. Se calcula con las reglas de tono de Material 3 sobre las paletas PIDI; el único valor fijo es el fondo `#22222C`, y las superficies (tarjetas, menús, hojas) se aclaran a partir de él con su mismo tono.
+
+## Versiones
+
+- Flutter 3.47 o posterior (el equipo usa 3.50). Material se importa de `package:material_ui/material_ui.dart`: desde Flutter 3.47, `package:flutter/material.dart` está obsoleto.
+- Android Gradle Plugin 9 y Compose BOM 2026.12.00 (ver el README de `android/pidi-theme` si el proyecto sigue en AGP 8).
 
 ## Pendientes de validar con Diseño
 
 - Roles derivados del tema claro (contenedores de superficie, `secondaryContainer`, `errorContainer`, roles fixed).
-- Tema oscuro completo.
+- Tema oscuro completo, en especial el fondo `#22222C` (gris azulado) junto a textos y bordes de matiz cálido.
 - `success` (#199A56) con texto blanco tiene contraste 3.6:1: sirve para iconos y texto grande, no para texto normal.
 - `accionTexto` (#453B30) para botones Text/Outlined y enlaces, en lugar del beige `primary`, que no cumple AA como texto.
 - Escala de radios para contenedores (tarjetas 12, diálogos 28): se tomó de M3; los controles usan 4.

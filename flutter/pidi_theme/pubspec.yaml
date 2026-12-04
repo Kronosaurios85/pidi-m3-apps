@@ -1,17 +1,18 @@
 name: pidi_theme
 description: Tema PIDI Material 3 (colores, tipografía, formas y espaciado) para apps Flutter.
-version: 1.0.0
+version: 1.1.0
 publish_to: none
 
 environment:
-  sdk: ">=3.8.0 <4.0.0"
-  flutter: ">=3.35.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.12.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0

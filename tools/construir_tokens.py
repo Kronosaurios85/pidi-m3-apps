@@ -9,7 +9,7 @@ Cada rol lleva su origen:
 import json
 from pathlib import Path
 
-from color_lab import tone
+from color_lab import hex_to_lab, tone
 
 KEYS = {
     "primary": "#C5A989",
@@ -82,23 +82,39 @@ light = {
     "surfaceContainerHighest": (T("neutral", 90), D),
 }
 
-# Tema Dark: propuesta derivada documentada en la paleta PIDI (PIDI no define tema oscuro).
-dark_hex = {
-    "primary": "#DFC2A1", "onPrimary": "#402D12", "primaryContainer": "#584327", "onPrimaryContainer": "#FCDEBC",
-    "secondary": "#C9C5CB", "onSecondary": "#322F34", "secondaryContainer": "#49464B", "onSecondaryContainer": "#E5E1E7",
-    "tertiary": "#CEC5BF", "onTertiary": "#362F2A", "tertiaryContainer": "#4D4540", "onTertiaryContainer": "#EAE1DB",
-    "error": "#FFB59F", "onError": "#601300", "errorContainer": "#8E1400", "onErrorContainer": "#FFDBD0",
-    "background": "#22222C", "onBackground": "#E5E2E0", "surface": "#22222C", "onSurface": "#E5E2E0",
-    "surfaceVariant": "#40484E", "onSurfaceVariant": "#BFC8CF", "outline": "#8A9299", "outlineVariant": "#40484E",
-    "shadow": "#000000", "scrim": "#000000", "inverseSurface": "#E5E2E0", "inverseOnSurface": "#32302F",
-    "inversePrimary": "#725A3D", "surfaceTint": "#DFC2A1",
-    "primaryFixed": "#FCDEBC", "onPrimaryFixed": "#271900", "primaryFixedDim": "#DFC2A1", "onPrimaryFixedVariant": "#584327",
-    "secondaryFixed": "#E5E1E7", "onSecondaryFixed": "#1D1B1F", "secondaryFixedDim": "#C9C5CB", "onSecondaryFixedVariant": "#49464B",
-    "tertiaryFixed": "#EAE1DB", "onTertiaryFixed": "#201A16", "tertiaryFixedDim": "#CEC5BF", "onTertiaryFixedVariant": "#4D4540",
-    "surfaceDim": "#22222C", "surfaceBright": "#3B3938", "surfaceContainerLowest": "#110D0C", "surfaceContainerLow": "#1D1B1A",
-    "surfaceContainer": "#221F1E", "surfaceContainerHigh": "#2C2928", "surfaceContainerHighest": "#373433",
+# Tema Dark: PIDI no define tema oscuro. Se calcula con las reglas de tono de Material 3
+# sobre las paletas PIDI, salvo el fondo, que es el gris de la propuesta PIDI (#22222C).
+SUPERFICIE_OSCURA = "#22222C"
+L_FONDO = hex_to_lab(SUPERFICIE_OSCURA)[0]
+# Escalera de superficies de M3 relativa al fondo (en M3 el fondo es el tono 6):
+# lowest 4, low 10, container 12, high 17, highest 22, bright 24.
+sup = lambda delta: tone(SUPERFICIE_OSCURA, L_FONDO + delta)  # noqa: E731
+
+dark = {
+    "primary": (T("primary", 80), D), "onPrimary": (T("primary", 20), D),
+    "primaryContainer": (T("primary", 30), D), "onPrimaryContainer": (T("primary", 90), D),
+    "secondary": (T("secondary", 80), D), "onSecondary": (T("secondary", 20), D),
+    "secondaryContainer": (T("secondary", 30), D), "onSecondaryContainer": (T("secondary", 90), D),
+    "tertiary": (T("tertiary", 80), D), "onTertiary": (T("tertiary", 20), D),
+    "tertiaryContainer": (T("tertiary", 30), D), "onTertiaryContainer": (T("tertiary", 90), D),
+    "error": (T("error", 80), D), "onError": (T("error", 20), D),
+    "errorContainer": (T("error", 30), D), "onErrorContainer": (T("error", 90), D),
+    "background": (SUPERFICIE_OSCURA, P), "onBackground": (T("neutral", 90), D),
+    "surface": (SUPERFICIE_OSCURA, P), "onSurface": (T("neutral", 90), D),
+    "surfaceVariant": (T("neutralVariant", 30), D), "onSurfaceVariant": (T("neutralVariant", 80), D),
+    "outline": (T("neutralVariant", 60), D), "outlineVariant": (T("neutralVariant", 30), D),
+    "shadow": ("#000000", D), "scrim": ("#000000", D),
+    "inverseSurface": (T("neutral", 90), D), "inverseOnSurface": (T("neutral", 20), D),
+    "inversePrimary": (T("primary", 40), D), "surfaceTint": (T("primary", 80), D),
+    **{k: light[k] for k in light if "Fixed" in k},
+    "surfaceDim": (SUPERFICIE_OSCURA, P),
+    "surfaceContainerLowest": (sup(-2), D),
+    "surfaceContainerLow": (sup(4), D),
+    "surfaceContainer": (sup(6), D),
+    "surfaceContainerHigh": (sup(11), D),
+    "surfaceContainerHighest": (sup(16), D),
+    "surfaceBright": (sup(18), D),
 }
-dark = {k: (v, D) for k, v in dark_hex.items()}
 
 extended = {
     "light": {
@@ -135,7 +151,7 @@ type_scale = {
 tokens = {
     "$schema": "pidi-m3-tokens/1.0",
     "nombre": "PIDI Material 3",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "descripcion": "Tokens de diseño PIDI Material 3 para apps (Jetpack Compose y Flutter). Fuente única: los temas se generan con tools/generar_temas.py.",
     "origenes": {
         "pidi": "Color definido por PIDI o usado en la biblioteca XD PIDI Material 3.",

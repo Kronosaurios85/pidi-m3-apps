@@ -1,6 +1,8 @@
 # pidi_theme (Flutter)
 
-Tema PIDI Material 3 para apps Flutter 3.35 o posterior (pensado para la versión del equipo, 3.50).
+Tema PIDI Material 3 para apps Flutter 3.47 o posterior (pensado para la versión del equipo, 3.50).
+
+Desde Flutter 3.47, Material vive en el paquete `material_ui` y `package:flutter/material.dart` está obsoleto. Este paquete ya usa `material_ui`; en la app importa también `package:material_ui/material_ui.dart`.
 
 ## Instalar
 
@@ -12,12 +14,13 @@ dependencies:
     git:
       url: https://<servidor-git-interno>/pidi/pidi-m3-apps.git
       path: flutter/pidi_theme
-      ref: v1.0.0
+      ref: v1.1.0
 ```
 
 ## Usar
 
 ```dart
+import 'package:material_ui/material_ui.dart';
 import 'package:pidi_theme/pidi_theme.dart';
 
 MaterialApp(

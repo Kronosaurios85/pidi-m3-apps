@@ -1,4 +1,4 @@
-// Generado desde tokens/pidi-tokens.json v1.0.0 con tools/generar_temas.py. No editar a mano.
+// Generado desde tokens/pidi-tokens.json v1.1.0 con tools/generar_temas.py. No editar a mano.
 package mx.ine.pidi.theme
 
 import androidx.compose.material3.darkColorScheme
@@ -69,19 +69,19 @@ internal val PidiDarkColorScheme = darkColorScheme(
     surfaceTint = Color(0xFFDFC2A1),
     inverseSurface = Color(0xFFE5E2E0),
     inverseOnSurface = Color(0xFF32302F),
-    error = Color(0xFFFFB59F),
+    error = Color(0xFFFFB49F),
     onError = Color(0xFF601300),
     errorContainer = Color(0xFF8E1400),
     onErrorContainer = Color(0xFFFFDBD0),
     outline = Color(0xFF8A9299),
     outlineVariant = Color(0xFF40484E),
     scrim = Color(0xFF000000),
-    surfaceBright = Color(0xFF3B3938),
-    surfaceContainer = Color(0xFF221F1E),
-    surfaceContainerHigh = Color(0xFF2C2928),
-    surfaceContainerHighest = Color(0xFF373433),
-    surfaceContainerLow = Color(0xFF1D1B1A),
-    surfaceContainerLowest = Color(0xFF110D0C),
+    surfaceBright = Color(0xFF4A4955),
+    surfaceContainer = Color(0xFF2F2F39),
+    surfaceContainerHigh = Color(0xFF3A3A44),
+    surfaceContainerHighest = Color(0xFF454550),
+    surfaceContainerLow = Color(0xFF2A2A35),
+    surfaceContainerLowest = Color(0xFF1E1E28),
     surfaceDim = Color(0xFF22222C),
 )
 

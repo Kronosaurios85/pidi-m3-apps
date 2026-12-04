@@ -1,7 +1,7 @@
 {
   "$schema": "pidi-m3-tokens/1.0",
   "nombre": "PIDI Material 3",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "descripcion": "Tokens de diseño PIDI Material 3 para apps (Jetpack Compose y Flutter). Fuente única: los temas se generan con tools/generar_temas.py.",
   "origenes": {
     "pidi": "Color definido por PIDI o usado en la biblioteca XD PIDI Material 3.",
@@ -420,7 +420,7 @@
           "origen": "derivado"
         },
         "error": {
-          "valor": "#FFB59F",
+          "valor": "#FFB49F",
           "origen": "derivado"
         },
         "onError": {
@@ -437,7 +437,7 @@
         },
         "background": {
           "valor": "#22222C",
-          "origen": "derivado"
+          "origen": "pidi"
         },
         "onBackground": {
           "valor": "#E5E2E0",
@@ -445,7 +445,7 @@
         },
         "surface": {
           "valor": "#22222C",
-          "origen": "derivado"
+          "origen": "pidi"
         },
         "onSurface": {
           "valor": "#E5E2E0",
@@ -541,30 +541,30 @@
         },
         "surfaceDim": {
           "valor": "#22222C",
-          "origen": "derivado"
-        },
-        "surfaceBright": {
-          "valor": "#3B3938",
-          "origen": "derivado"
+          "origen": "pidi"
         },
         "surfaceContainerLowest": {
-          "valor": "#110D0C",
+          "valor": "#1E1E28",
           "origen": "derivado"
         },
         "surfaceContainerLow": {
-          "valor": "#1D1B1A",
+          "valor": "#2A2A35",
           "origen": "derivado"
         },
         "surfaceContainer": {
-          "valor": "#221F1E",
+          "valor": "#2F2F39",
           "origen": "derivado"
         },
         "surfaceContainerHigh": {
-          "valor": "#2C2928",
+          "valor": "#3A3A44",
           "origen": "derivado"
         },
         "surfaceContainerHighest": {
-          "valor": "#373433",
+          "valor": "#454550",
+          "origen": "derivado"
+        },
+        "surfaceBright": {
+          "valor": "#4A4955",
           "origen": "derivado"
         }
       }

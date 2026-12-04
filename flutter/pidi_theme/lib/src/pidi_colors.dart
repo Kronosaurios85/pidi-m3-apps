@@ -1,5 +1,5 @@
-// Generado desde tokens/pidi-tokens.json v1.0.0 con tools/generar_temas.py. No editar a mano.
-import 'package:flutter/material.dart';
+// Generado desde tokens/pidi-tokens.json v1.1.0 con tools/generar_temas.py. No editar a mano.
+import 'package:material_ui/material_ui.dart';
 
 const ColorScheme pidiLightColorScheme = ColorScheme(
   brightness: Brightness.light,
@@ -65,7 +65,7 @@ const ColorScheme pidiDarkColorScheme = ColorScheme(
   onTertiary: Color(0xFF362F2A),
   tertiaryContainer: Color(0xFF4D4540),
   onTertiaryContainer: Color(0xFFEAE1DB),
-  error: Color(0xFFFFB59F),
+  error: Color(0xFFFFB49F),
   onError: Color(0xFF601300),
   errorContainer: Color(0xFF8E1400),
   onErrorContainer: Color(0xFFFFDBD0),
@@ -81,12 +81,12 @@ const ColorScheme pidiDarkColorScheme = ColorScheme(
   inversePrimary: Color(0xFF725A3D),
   surfaceTint: Color(0xFFDFC2A1),
   surfaceDim: Color(0xFF22222C),
-  surfaceBright: Color(0xFF3B3938),
-  surfaceContainerLowest: Color(0xFF110D0C),
-  surfaceContainerLow: Color(0xFF1D1B1A),
-  surfaceContainer: Color(0xFF221F1E),
-  surfaceContainerHigh: Color(0xFF2C2928),
-  surfaceContainerHighest: Color(0xFF373433),
+  surfaceBright: Color(0xFF4A4955),
+  surfaceContainerLowest: Color(0xFF1E1E28),
+  surfaceContainerLow: Color(0xFF2A2A35),
+  surfaceContainer: Color(0xFF2F2F39),
+  surfaceContainerHigh: Color(0xFF3A3A44),
+  surfaceContainerHighest: Color(0xFF454550),
   primaryFixed: Color(0xFFFCDEBC),
   onPrimaryFixed: Color(0xFF271900),
   primaryFixedDim: Color(0xFFDFC2A1),
