@@ -33,7 +33,7 @@ Relaciona cada componente de la biblioteca XD «PIDI Material 3» con su equival
 | Divisores | Parcial | `HorizontalDivider`, `VerticalDivider` | `Divider`, `VerticalDivider` | — |
 | Insignias | Parcial | `BadgedBox` + `Badge` | `Badge` | — |
 | Listas | Parcial | `ListItem` en `LazyColumn` | `ListTile` en `ListView` | — |
-| Menús | Parcial | `DropdownMenu`, `ExposedDropdownMenuBox` | `MenuAnchor`, `DropdownMenu` | — |
+| Menús | Parcial | `DropdownMenu`, `ExposedDropdownMenuBox` | `MenuAnchor`, `DropdownMenu` | En Flutter el desplegable ya mide 40 como los campos |
 | Navegación: barra, riel, cajón | Parcial | `NavigationBar`, `NavigationRail`, `ModalNavigationDrawer` | `NavigationBar`, `NavigationRail`, `NavigationDrawer` | Barra en móvil, riel en tableta |
 | Tarjetas | Parcial | `Card`, `ElevatedCard`, `OutlinedCard` | `Card`, `Card.filled`, `Card.outlined` | — |
 | Avatares | Faltante | — | — | No usar hasta aprobación |

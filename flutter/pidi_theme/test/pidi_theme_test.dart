@@ -154,4 +154,30 @@ void main() {
       expect(colorEtiqueta(), isNot(error));
     });
   });
+
+  testWidgets('El menú desplegable mide lo mismo que PidiTextField', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      theme: PidiTheme.light,
+      home: Scaffold(
+        body: Column(children: [
+          const PidiTextField(label: 'Nombre'),
+          DropdownMenu<String>(
+            initialSelection: 'a',
+            dropdownMenuEntries: const [
+              DropdownMenuEntry(value: 'a', label: 'Constancia de domicilio'),
+              DropdownMenuEntry(value: 'b', label: 'Cambio de datos'),
+            ],
+          ),
+        ]),
+      ),
+    ));
+    final campo = tester
+        .getSize(find.descendant(of: find.byType(PidiTextField), matching: find.byType(InputDecorator)))
+        .height;
+    final menu = tester
+        .getSize(find.descendant(of: find.byType(DropdownMenu<String>), matching: find.byType(InputDecorator)))
+        .height;
+    expect(campo, PidiDimens.textFieldHeight);
+    expect(menu, campo);
+  });
 }

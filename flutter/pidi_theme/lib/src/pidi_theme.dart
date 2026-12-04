@@ -17,7 +17,7 @@ import 'pidi_typography.dart';
 /// Todos los widgets de Material 3 (FilledButton, TextField, Card, NavigationBar…)
 /// toman los colores, la tipografía y las formas PIDI. Además aplica las tres
 /// decisiones en que PIDI se separa de M3:
-///  1. Esquinas de 4 px en botones, segmentados, buscador, campos y chips.
+///  1. Esquinas de 4 px en botones, segmentados, buscador, campos, menús desplegables y chips.
 ///  2. Texto de acción en café PIDI en botones Text y Outlined (contraste AA).
 ///  3. Campos con etiqueta fija (usa [PidiTextField] para la etiqueta arriba de la caja).
 abstract final class PidiTheme {
@@ -33,6 +33,21 @@ abstract final class PidiTheme {
           borderRadius: const BorderRadius.all(Radius.circular(PidiRadius.control)),
           borderSide: BorderSide(color: color, width: width),
         );
+
+    final entrada = InputDecorationThemeData(
+      floatingLabelBehavior: FloatingLabelBehavior.always,
+      isDense: true,
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: PidiSpacing.sm,
+        vertical: PidiSpacing.xs,
+      ),
+      border: border(cs.outline),
+      enabledBorder: border(cs.outline),
+      focusedBorder: border(pidi.focusRing, PidiDimens.focusWidth),
+      errorBorder: border(cs.error),
+      focusedErrorBorder: border(cs.error, PidiDimens.focusWidth),
+      disabledBorder: border(cs.onSurface.withValues(alpha: 0.12)),
+    );
 
     return ThemeData(
       useMaterial3: true,
@@ -74,19 +89,12 @@ abstract final class PidiTheme {
         shape: WidgetStatePropertyAll<OutlinedBorder>(control),
       ),
       chipTheme: const ChipThemeData(shape: control),
-      inputDecorationTheme: InputDecorationThemeData(
-        floatingLabelBehavior: FloatingLabelBehavior.always,
-        isDense: true,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: PidiSpacing.sm,
-          vertical: PidiSpacing.xs,
+      inputDecorationTheme: entrada,
+      // El menú desplegable usa la misma caja de 40 que los campos de texto.
+      dropdownMenuTheme: DropdownMenuThemeData(
+        inputDecorationTheme: entrada.copyWith(
+          constraints: const BoxConstraints.tightFor(height: PidiDimens.textFieldHeight),
         ),
-        border: border(cs.outline),
-        enabledBorder: border(cs.outline),
-        focusedBorder: border(pidi.focusRing, PidiDimens.focusWidth),
-        errorBorder: border(cs.error),
-        focusedErrorBorder: border(cs.error, PidiDimens.focusWidth),
-        disabledBorder: border(cs.onSurface.withValues(alpha: 0.12)),
       ),
       textSelectionTheme: TextSelectionThemeData(cursorColor: pidi.focusRing),
     );
