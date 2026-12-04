@@ -1,0 +1,772 @@
+{
+  "$schema": "pidi-m3-tokens/1.0",
+  "nombre": "PIDI Material 3",
+  "version": "1.0.0",
+  "descripcion": "Tokens de diseño PIDI Material 3 para apps (Jetpack Compose y Flutter). Fuente única: los temas se generan con tools/generar_temas.py.",
+  "origenes": {
+    "pidi": "Color definido por PIDI o usado en la biblioteca XD PIDI Material 3.",
+    "derivado": "Calculado con las reglas de tono de Material 3 sobre las paletas PIDI. Revisar con Diseño."
+  },
+  "color": {
+    "paletas": {
+      "primary": {
+        "clave": "#C5A989",
+        "tonos": {
+          "0": "#000000",
+          "10": "#271900",
+          "20": "#402D12",
+          "30": "#584327",
+          "40": "#725A3D",
+          "50": "#8C7355",
+          "60": "#A78C6D",
+          "70": "#C2A787",
+          "80": "#DFC2A1",
+          "87": "#F3D5B4",
+          "90": "#FCDEBC",
+          "92": "#FFE4C5",
+          "94": "#FFEBD4",
+          "95": "#FFEEDB",
+          "96": "#FFF1E3",
+          "98": "#FFF8F1",
+          "99": "#FFFCF8",
+          "100": "#FFFFFE"
+        }
+      },
+      "secondary": {
+        "clave": "#454247",
+        "tonos": {
+          "0": "#000000",
+          "10": "#1D1B1F",
+          "20": "#322F34",
+          "30": "#49464B",
+          "40": "#605D62",
+          "50": "#79767B",
+          "60": "#938F95",
+          "70": "#ADAAB0",
+          "80": "#C9C5CB",
+          "87": "#DCD9DF",
+          "90": "#E5E1E7",
+          "92": "#EBE7ED",
+          "94": "#F0ECF3",
+          "95": "#F3EFF6",
+          "96": "#F6F2F8",
+          "98": "#FCF8FE",
+          "99": "#FEFBFF",
+          "100": "#FFFFFF"
+        }
+      },
+      "tertiary": {
+        "clave": "#DDD4CE",
+        "tonos": {
+          "0": "#000000",
+          "10": "#201A16",
+          "20": "#362F2A",
+          "30": "#4D4540",
+          "40": "#655D58",
+          "50": "#7E7670",
+          "60": "#978F8A",
+          "70": "#B2AAA4",
+          "80": "#CEC5BF",
+          "87": "#E1D8D2",
+          "90": "#EAE1DB",
+          "92": "#F0E6E0",
+          "94": "#F5ECE6",
+          "95": "#F8EFE9",
+          "96": "#FBF2EC",
+          "98": "#FFF8F3",
+          "99": "#FFFBF9",
+          "100": "#FFFFFE"
+        }
+      },
+      "error": {
+        "clave": "#AA1700",
+        "tonos": {
+          "0": "#000000",
+          "10": "#351000",
+          "20": "#601300",
+          "30": "#8E1400",
+          "40": "#B62509",
+          "50": "#D64323",
+          "60": "#F6603A",
+          "70": "#FF8B6A",
+          "80": "#FFB49F",
+          "87": "#FFCFC1",
+          "90": "#FFDBD0",
+          "92": "#FFE2D9",
+          "94": "#FFE9E3",
+          "95": "#FFEDE7",
+          "96": "#FFF0EC",
+          "98": "#FFF8F5",
+          "99": "#FFFBFA",
+          "100": "#FFFFFF"
+        }
+      },
+      "neutral": {
+        "clave": "#575453",
+        "tonos": {
+          "0": "#000000",
+          "10": "#1D1B1A",
+          "20": "#32302F",
+          "30": "#494645",
+          "40": "#615E5D",
+          "50": "#797675",
+          "60": "#93908F",
+          "70": "#AEAAA9",
+          "80": "#C9C6C4",
+          "87": "#DDD9D8",
+          "90": "#E5E2E0",
+          "92": "#EBE7E6",
+          "94": "#F1EDEC",
+          "95": "#F4F0EF",
+          "96": "#F6F3F2",
+          "98": "#FCF9F7",
+          "99": "#FFFBFA",
+          "100": "#FFFFFF"
+        }
+      },
+      "neutralVariant": {
+        "clave": "#828A91",
+        "tonos": {
+          "0": "#000000",
+          "10": "#161C22",
+          "20": "#2A3137",
+          "30": "#40484E",
+          "40": "#585F66",
+          "50": "#70787F",
+          "60": "#8A9299",
+          "70": "#A4ACB4",
+          "80": "#BFC8CF",
+          "87": "#D2DBE3",
+          "90": "#DBE4EB",
+          "92": "#E1E9F1",
+          "94": "#E6EFF7",
+          "95": "#E9F2FA",
+          "96": "#ECF5FC",
+          "98": "#F4FAFF",
+          "99": "#F9FDFF",
+          "100": "#FFFFFF"
+        }
+      },
+      "success": {
+        "clave": "#199A56",
+        "tonos": {
+          "0": "#000000",
+          "10": "#00210C",
+          "20": "#00391B",
+          "30": "#00522A",
+          "40": "#006D39",
+          "50": "#008949",
+          "60": "#2AA560",
+          "70": "#4CC079",
+          "80": "#6ADD93",
+          "87": "#7EF1A6",
+          "90": "#87FAAE",
+          "92": "#8DFFB3",
+          "94": "#B0FFC8",
+          "95": "#C0FFD1",
+          "96": "#CEFFDB",
+          "98": "#E7FFED",
+          "99": "#F3FFF6",
+          "100": "#FEFFFE"
+        }
+      }
+    },
+    "esquemas": {
+      "light": {
+        "primary": {
+          "valor": "#C5A989",
+          "origen": "pidi"
+        },
+        "onPrimary": {
+          "valor": "#262626",
+          "origen": "pidi"
+        },
+        "primaryContainer": {
+          "valor": "#EEE5DC",
+          "origen": "pidi"
+        },
+        "onPrimaryContainer": {
+          "valor": "#453B30",
+          "origen": "pidi"
+        },
+        "secondary": {
+          "valor": "#454247",
+          "origen": "pidi"
+        },
+        "onSecondary": {
+          "valor": "#FFFFFF",
+          "origen": "derivado"
+        },
+        "secondaryContainer": {
+          "valor": "#E5E1E7",
+          "origen": "derivado"
+        },
+        "onSecondaryContainer": {
+          "valor": "#181719",
+          "origen": "pidi"
+        },
+        "tertiary": {
+          "valor": "#DDD4CE",
+          "origen": "pidi"
+        },
+        "onTertiary": {
+          "valor": "#262626",
+          "origen": "derivado"
+        },
+        "tertiaryContainer": {
+          "valor": "#F5F2F0",
+          "origen": "pidi"
+        },
+        "onTertiaryContainer": {
+          "valor": "#4D4A48",
+          "origen": "pidi"
+        },
+        "error": {
+          "valor": "#AA1700",
+          "origen": "pidi"
+        },
+        "onError": {
+          "valor": "#FFFFFF",
+          "origen": "derivado"
+        },
+        "errorContainer": {
+          "valor": "#FFDBD0",
+          "origen": "derivado"
+        },
+        "onErrorContainer": {
+          "valor": "#351000",
+          "origen": "derivado"
+        },
+        "background": {
+          "valor": "#FAFAFA",
+          "origen": "pidi"
+        },
+        "onBackground": {
+          "valor": "#262626",
+          "origen": "pidi"
+        },
+        "surface": {
+          "valor": "#FAFAFA",
+          "origen": "pidi"
+        },
+        "onSurface": {
+          "valor": "#262626",
+          "origen": "pidi"
+        },
+        "surfaceVariant": {
+          "valor": "#DBE4EB",
+          "origen": "derivado"
+        },
+        "onSurfaceVariant": {
+          "valor": "#575453",
+          "origen": "pidi"
+        },
+        "outline": {
+          "valor": "#4E5357",
+          "origen": "pidi"
+        },
+        "outlineVariant": {
+          "valor": "#C5C9CC",
+          "origen": "pidi"
+        },
+        "shadow": {
+          "valor": "#000000",
+          "origen": "derivado"
+        },
+        "scrim": {
+          "valor": "#000000",
+          "origen": "derivado"
+        },
+        "inverseSurface": {
+          "valor": "#121212",
+          "origen": "pidi"
+        },
+        "inverseOnSurface": {
+          "valor": "#F4F0EF",
+          "origen": "derivado"
+        },
+        "inversePrimary": {
+          "valor": "#C5A989",
+          "origen": "pidi"
+        },
+        "surfaceTint": {
+          "valor": "#C5A989",
+          "origen": "pidi"
+        },
+        "primaryFixed": {
+          "valor": "#FCDEBC",
+          "origen": "derivado"
+        },
+        "onPrimaryFixed": {
+          "valor": "#271900",
+          "origen": "derivado"
+        },
+        "primaryFixedDim": {
+          "valor": "#DFC2A1",
+          "origen": "derivado"
+        },
+        "onPrimaryFixedVariant": {
+          "valor": "#584327",
+          "origen": "derivado"
+        },
+        "secondaryFixed": {
+          "valor": "#E5E1E7",
+          "origen": "derivado"
+        },
+        "onSecondaryFixed": {
+          "valor": "#1D1B1F",
+          "origen": "derivado"
+        },
+        "secondaryFixedDim": {
+          "valor": "#C9C5CB",
+          "origen": "derivado"
+        },
+        "onSecondaryFixedVariant": {
+          "valor": "#49464B",
+          "origen": "derivado"
+        },
+        "tertiaryFixed": {
+          "valor": "#EAE1DB",
+          "origen": "derivado"
+        },
+        "onTertiaryFixed": {
+          "valor": "#201A16",
+          "origen": "derivado"
+        },
+        "tertiaryFixedDim": {
+          "valor": "#CEC5BF",
+          "origen": "derivado"
+        },
+        "onTertiaryFixedVariant": {
+          "valor": "#4D4540",
+          "origen": "derivado"
+        },
+        "surfaceDim": {
+          "valor": "#DDD9D8",
+          "origen": "derivado"
+        },
+        "surfaceBright": {
+          "valor": "#FAFAFA",
+          "origen": "pidi"
+        },
+        "surfaceContainerLowest": {
+          "valor": "#FFFFFF",
+          "origen": "pidi"
+        },
+        "surfaceContainerLow": {
+          "valor": "#F6F3F2",
+          "origen": "derivado"
+        },
+        "surfaceContainer": {
+          "valor": "#F1EDEC",
+          "origen": "derivado"
+        },
+        "surfaceContainerHigh": {
+          "valor": "#EBE7E6",
+          "origen": "derivado"
+        },
+        "surfaceContainerHighest": {
+          "valor": "#E5E2E0",
+          "origen": "derivado"
+        }
+      },
+      "dark": {
+        "primary": {
+          "valor": "#DFC2A1",
+          "origen": "derivado"
+        },
+        "onPrimary": {
+          "valor": "#402D12",
+          "origen": "derivado"
+        },
+        "primaryContainer": {
+          "valor": "#584327",
+          "origen": "derivado"
+        },
+        "onPrimaryContainer": {
+          "valor": "#FCDEBC",
+          "origen": "derivado"
+        },
+        "secondary": {
+          "valor": "#C9C5CB",
+          "origen": "derivado"
+        },
+        "onSecondary": {
+          "valor": "#322F34",
+          "origen": "derivado"
+        },
+        "secondaryContainer": {
+          "valor": "#49464B",
+          "origen": "derivado"
+        },
+        "onSecondaryContainer": {
+          "valor": "#E5E1E7",
+          "origen": "derivado"
+        },
+        "tertiary": {
+          "valor": "#CEC5BF",
+          "origen": "derivado"
+        },
+        "onTertiary": {
+          "valor": "#362F2A",
+          "origen": "derivado"
+        },
+        "tertiaryContainer": {
+          "valor": "#4D4540",
+          "origen": "derivado"
+        },
+        "onTertiaryContainer": {
+          "valor": "#EAE1DB",
+          "origen": "derivado"
+        },
+        "error": {
+          "valor": "#FFB59F",
+          "origen": "derivado"
+        },
+        "onError": {
+          "valor": "#601300",
+          "origen": "derivado"
+        },
+        "errorContainer": {
+          "valor": "#8E1400",
+          "origen": "derivado"
+        },
+        "onErrorContainer": {
+          "valor": "#FFDBD0",
+          "origen": "derivado"
+        },
+        "background": {
+          "valor": "#22222C",
+          "origen": "derivado"
+        },
+        "onBackground": {
+          "valor": "#E5E2E0",
+          "origen": "derivado"
+        },
+        "surface": {
+          "valor": "#22222C",
+          "origen": "derivado"
+        },
+        "onSurface": {
+          "valor": "#E5E2E0",
+          "origen": "derivado"
+        },
+        "surfaceVariant": {
+          "valor": "#40484E",
+          "origen": "derivado"
+        },
+        "onSurfaceVariant": {
+          "valor": "#BFC8CF",
+          "origen": "derivado"
+        },
+        "outline": {
+          "valor": "#8A9299",
+          "origen": "derivado"
+        },
+        "outlineVariant": {
+          "valor": "#40484E",
+          "origen": "derivado"
+        },
+        "shadow": {
+          "valor": "#000000",
+          "origen": "derivado"
+        },
+        "scrim": {
+          "valor": "#000000",
+          "origen": "derivado"
+        },
+        "inverseSurface": {
+          "valor": "#E5E2E0",
+          "origen": "derivado"
+        },
+        "inverseOnSurface": {
+          "valor": "#32302F",
+          "origen": "derivado"
+        },
+        "inversePrimary": {
+          "valor": "#725A3D",
+          "origen": "derivado"
+        },
+        "surfaceTint": {
+          "valor": "#DFC2A1",
+          "origen": "derivado"
+        },
+        "primaryFixed": {
+          "valor": "#FCDEBC",
+          "origen": "derivado"
+        },
+        "onPrimaryFixed": {
+          "valor": "#271900",
+          "origen": "derivado"
+        },
+        "primaryFixedDim": {
+          "valor": "#DFC2A1",
+          "origen": "derivado"
+        },
+        "onPrimaryFixedVariant": {
+          "valor": "#584327",
+          "origen": "derivado"
+        },
+        "secondaryFixed": {
+          "valor": "#E5E1E7",
+          "origen": "derivado"
+        },
+        "onSecondaryFixed": {
+          "valor": "#1D1B1F",
+          "origen": "derivado"
+        },
+        "secondaryFixedDim": {
+          "valor": "#C9C5CB",
+          "origen": "derivado"
+        },
+        "onSecondaryFixedVariant": {
+          "valor": "#49464B",
+          "origen": "derivado"
+        },
+        "tertiaryFixed": {
+          "valor": "#EAE1DB",
+          "origen": "derivado"
+        },
+        "onTertiaryFixed": {
+          "valor": "#201A16",
+          "origen": "derivado"
+        },
+        "tertiaryFixedDim": {
+          "valor": "#CEC5BF",
+          "origen": "derivado"
+        },
+        "onTertiaryFixedVariant": {
+          "valor": "#4D4540",
+          "origen": "derivado"
+        },
+        "surfaceDim": {
+          "valor": "#22222C",
+          "origen": "derivado"
+        },
+        "surfaceBright": {
+          "valor": "#3B3938",
+          "origen": "derivado"
+        },
+        "surfaceContainerLowest": {
+          "valor": "#110D0C",
+          "origen": "derivado"
+        },
+        "surfaceContainerLow": {
+          "valor": "#1D1B1A",
+          "origen": "derivado"
+        },
+        "surfaceContainer": {
+          "valor": "#221F1E",
+          "origen": "derivado"
+        },
+        "surfaceContainerHigh": {
+          "valor": "#2C2928",
+          "origen": "derivado"
+        },
+        "surfaceContainerHighest": {
+          "valor": "#373433",
+          "origen": "derivado"
+        }
+      }
+    },
+    "extendidos": {
+      "light": {
+        "success": {
+          "valor": "#199A56",
+          "origen": "pidi"
+        },
+        "onSuccess": {
+          "valor": "#FFFFFF",
+          "origen": "derivado"
+        },
+        "successContainer": {
+          "valor": "#87FAAE",
+          "origen": "derivado"
+        },
+        "onSuccessContainer": {
+          "valor": "#00210C",
+          "origen": "derivado"
+        },
+        "focusRing": {
+          "valor": "#453B30",
+          "origen": "derivado"
+        },
+        "accionTexto": {
+          "valor": "#453B30",
+          "origen": "pidi"
+        }
+      },
+      "dark": {
+        "success": {
+          "valor": "#6ADD93",
+          "origen": "derivado"
+        },
+        "onSuccess": {
+          "valor": "#00391B",
+          "origen": "derivado"
+        },
+        "successContainer": {
+          "valor": "#00522A",
+          "origen": "derivado"
+        },
+        "onSuccessContainer": {
+          "valor": "#87FAAE",
+          "origen": "derivado"
+        },
+        "focusRing": {
+          "valor": "#FCDEBC",
+          "origen": "derivado"
+        },
+        "accionTexto": {
+          "valor": "#DFC2A1",
+          "origen": "derivado"
+        }
+      }
+    }
+  },
+  "tipografia": {
+    "familia": "Roboto",
+    "escala": {
+      "displayLarge": {
+        "tamano": 57,
+        "alturaLinea": 64,
+        "tracking": -0.25,
+        "peso": 400
+      },
+      "displayMedium": {
+        "tamano": 45,
+        "alturaLinea": 52,
+        "tracking": 0,
+        "peso": 400
+      },
+      "displaySmall": {
+        "tamano": 36,
+        "alturaLinea": 44,
+        "tracking": 0,
+        "peso": 400
+      },
+      "headlineLarge": {
+        "tamano": 32,
+        "alturaLinea": 40,
+        "tracking": 0,
+        "peso": 400
+      },
+      "headlineMedium": {
+        "tamano": 28,
+        "alturaLinea": 36,
+        "tracking": 0,
+        "peso": 400
+      },
+      "headlineSmall": {
+        "tamano": 24,
+        "alturaLinea": 32,
+        "tracking": 0,
+        "peso": 400
+      },
+      "titleLarge": {
+        "tamano": 22,
+        "alturaLinea": 28,
+        "tracking": 0,
+        "peso": 400
+      },
+      "titleMedium": {
+        "tamano": 16,
+        "alturaLinea": 24,
+        "tracking": 0.15,
+        "peso": 500
+      },
+      "titleSmall": {
+        "tamano": 14,
+        "alturaLinea": 20,
+        "tracking": 0.1,
+        "peso": 500
+      },
+      "bodyLarge": {
+        "tamano": 16,
+        "alturaLinea": 24,
+        "tracking": 0.5,
+        "peso": 400
+      },
+      "bodyMedium": {
+        "tamano": 14,
+        "alturaLinea": 20,
+        "tracking": 0.25,
+        "peso": 400
+      },
+      "bodySmall": {
+        "tamano": 12,
+        "alturaLinea": 16,
+        "tracking": 0.4,
+        "peso": 400
+      },
+      "labelLarge": {
+        "tamano": 14,
+        "alturaLinea": 20,
+        "tracking": 0.1,
+        "peso": 500
+      },
+      "labelMedium": {
+        "tamano": 12,
+        "alturaLinea": 16,
+        "tracking": 0.5,
+        "peso": 500
+      },
+      "labelSmall": {
+        "tamano": 11,
+        "alturaLinea": 16,
+        "tracking": 0.5,
+        "peso": 500
+      }
+    }
+  },
+  "forma": {
+    "nota": "PIDI usa esquinas de 4 px en controles (botones, botones segmentados, buscador, campos, chips). Contenedores grandes usan la escala M3.",
+    "control": 4,
+    "escala": {
+      "none": 0,
+      "extraSmall": 4,
+      "small": 8,
+      "medium": 12,
+      "large": 16,
+      "extraLarge": 28,
+      "full": 9999
+    }
+  },
+  "espacio": {
+    "base": 4,
+    "xxs": 4,
+    "xs": 8,
+    "sm": 12,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "xxl": 48
+  },
+  "elevacion": {
+    "nivel0": 0,
+    "nivel1": 1,
+    "nivel2": 3,
+    "nivel3": 6,
+    "nivel4": 8,
+    "nivel5": 12
+  },
+  "interaccion": {
+    "areaTactilMinima": 48,
+    "altoControl": 40,
+    "altoCampoTexto": 40,
+    "anchoFoco": 2,
+    "opacidadEstados": {
+      "hover": 0.08,
+      "foco": 0.1,
+      "pulsado": 0.1,
+      "arrastre": 0.16
+    },
+    "opacidadDeshabilitado": {
+      "contenido": 0.38,
+      "contenedor": 0.12
+    },
+    "campoTexto": {
+      "etiqueta": "fija arriba de la caja (no flotante)"
+    }
+  }
+}
