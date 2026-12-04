@@ -10,6 +10,8 @@ Paquete para el equipo de Desarrollo de apps: lleva el sistema de diseño PIDI M
 | `android/pidi-theme/` | Módulo de librería Android con `PidiTheme` y componentes PIDI para Compose | Desarrollo Kotlin |
 | `flutter/pidi_theme/` | Paquete Dart con `PidiTheme.light/dark` y `PidiTextField` | Desarrollo Flutter |
 | `docs/mapa-componentes.md` | Qué componente de código corresponde a cada componente de la biblioteca XD y cuáles están aprobados | Todos |
+| `flutter/ejemplo_pantallas/` | App de ejemplo con 9 pantallas completas hechas solo con componentes PIDI; también genera capturas | Desarrollo Flutter |
+| `docs/capturas/` | Capturas de esas pantallas en claro y oscuro | Todos |
 | `docs/instrucciones-ia.md` | Reglas para que un asistente de IA genere pantallas PIDI | Desarrollo |
 | `tools/` | Scripts que construyen los tokens y generan los temas | Quien mantenga el sistema |
 
