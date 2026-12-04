@@ -1,0 +1,23 @@
+name: pidi_ejemplo_pantallas
+description: Pantallas de ejemplo hechas solo con componentes PIDI Material 3.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.12.0
+  pidi_theme:
+    path: ../pidi_theme
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

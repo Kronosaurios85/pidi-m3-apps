@@ -3,3 +3,4 @@ build/
 pubspec.lock
 __pycache__/
 .gradle/
+flutter/ejemplo_pantallas/test/capturas/
