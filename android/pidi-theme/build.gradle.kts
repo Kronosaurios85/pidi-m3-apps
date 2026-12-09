@@ -11,7 +11,7 @@ plugins {
 
 android {
     namespace = "mx.ine.pidi.theme"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 24
