@@ -59,12 +59,29 @@ FLUTTER_ROLES = {
     **{f: f for f in FIXED},
 }
 EXT_DOC = {
-    "success": "Éxito: confirmaciones y estados correctos.",
-    "onSuccess": "Texto o icono sobre success.",
-    "successContainer": "Fondo de mensajes de éxito.",
+    "bordeActivo": "pidi-borde-activo: indicadores, iconos y trazos finos que M3 pinta en primary (radio, pestaña activa, progreso, campo enfocado, manecilla del reloj). El beige queda para rellenos.",
+    "foco": "pidi-foco: anillo de foco de teclado de 2 dp, a 3 dp del contenedor visible.",
+    "accionHover": "pidi-accion-hover: hover de la acción principal (botón Filled).",
+    "accionPresionada": "pidi-accion-presionada: pulsado de la acción principal (botón Filled).",
+    "estadoHover": "Hover sobre superficie: botón Text, elementos clicables.",
+    "estadoPresionado": "pidi-estado-presionado: pulsado sobre superficie.",
+    "beigeClaro": "pidi-beige-claro: fondo del botón Outlined en hover.",
+    "inactivoFondo": "pidi-inactivo-fondo: fondo de controles deshabilitados.",
+    "inactivoTexto": "pidi-inactivo-texto: texto e iconos deshabilitados.",
+    "accionTexto": "Texto de botón Text y enlaces (el beige primary no es para texto).",
+    "encabezadoApp": "pidi-encabezado-app: encabezado institucional.",
+    "sobreEncabezadoApp": "pidi-sobre-encabezado: texto e iconos sobre el encabezado institucional.",
+    "informativoFondo": "Mensaje informativo: fondo.",
+    "informativoBorde": "Mensaje informativo: borde e icono.",
+    "informativoTexto": "Mensaje informativo: texto.",
+    "success": "Mensaje de éxito: borde e icono.",
+    "onSuccess": "Texto o icono sobre success (solo texto grande o iconos: contraste 3.5:1).",
+    "successContainer": "Mensaje de éxito: fondo.",
     "onSuccessContainer": "Texto sobre successContainer.",
-    "focusRing": "Indicador de foco de 2 dp (contraste >= 3:1 sobre surface).",
-    "accionTexto": "Texto e iconos de acción sobre superficie: botones Text/Outlined y enlaces.",
+    "alertaFondo": "Mensaje de alerta: fondo (texto en onSurface).",
+    "alertaBorde": "Mensaje de alerta: borde e icono.",
+    "emergenciaFondo": "Mensaje de emergencia: fondo.",
+    "sobreEmergencia": "Texto e iconos sobre emergenciaFondo.",
 }
 EXT_KEYS = list(EXT_DOC) + FIXED
 
@@ -174,10 +191,16 @@ internal val PidiShapeScale = Shapes(
 
 object PidiShapes {{
     /**
-     * Esquinas de {SHAPE['control']} dp para controles PIDI: botones, botones segmentados,
-     * buscador, campos de texto y chips. Material 3 usa píldora; PIDI no.
+     * radius-100: {SHAPE['control']} dp para botones, botones segmentados, buscador, campos,
+     * menús, snackbar y tooltip. Material 3 usa píldora; PIDI no.
      */
     val control = RoundedCornerShape({SHAPE['control']}.dp)
+    /** radius-150: {SHAPE['chip']} dp para chips, combos y calendario. */
+    val chip = RoundedCornerShape({SHAPE['chip']}.dp)
+    /** radius-200: {SHAPE['tarjeta']} dp para tarjetas. */
+    val card = RoundedCornerShape({SHAPE['tarjeta']}.dp)
+    /** radius-300: {SHAPE['modal']} dp para diálogos y hojas. */
+    val modal = RoundedCornerShape({SHAPE['modal']}.dp)
 }}
 """)
 
@@ -187,7 +210,7 @@ package mx.ine.pidi.theme
 
 import androidx.compose.ui.unit.dp
 
-/** Espaciado PIDI en múltiplos de {SPACE['base']} dp. */
+/** Espaciado PIDI (base de {SPACE['base']} dp). */
 object PidiSpacing {{
 {sp}
 }}
@@ -200,8 +223,28 @@ object PidiDimens {{
     val controlHeight = {INT['altoControl']}.dp
     /** Alto de la caja de los campos de texto (etiqueta fija arriba). */
     val textFieldHeight = {INT['altoCampoTexto']}.dp
-    /** Grosor del indicador de foco. */
+    /** Grosor del anillo de foco. */
     val focusWidth = {INT['anchoFoco']}.dp
+    /** Separación entre el contenedor visible y el anillo de foco. */
+    val focusOffset = {INT['separacionFoco']}.dp
+    val chipHeight = {INT['altoChip']}.dp
+    val searchBarHeight = {INT['altoBuscador']}.dp
+    val menuItemHeight = {INT['altoElementoMenu']}.dp
+    val listItemMinHeight = {INT['altoFilaLista']}.dp
+    val listItemTwoLineHeight = {INT['altoFilaLista2']}.dp
+    val listItemThreeLineHeight = {INT['altoFilaLista3']}.dp
+    val listItemDenseHeight = {INT['altoFilaDensa']}.dp
+    val listItemCompactHeight = {INT['altoFilaCompacta']}.dp
+    val circularProgressSize = {INT['tamanoProgresoCircular']}.dp
+    val appBarHeight = {INT['altoBarraApp']}.dp
+    val tabIndicatorHeight = {INT['grosorIndicadorPestana']}.dp
+    val progressThickness = {INT['grosorProgreso']}.dp
+}}
+
+/** Textos predeterminados PIDI. */
+object PidiTextos {{
+    /** Mensaje de error cuando el campo no trae uno propio. */
+    const val ERROR_PREDETERMINADO = "{INT['mensajeErrorPredeterminado']}"
 }}
 """)
 
@@ -293,15 +336,21 @@ const TextTheme pidiTextTheme = TextTheme(
     sc = "\n".join(f"  static const double {k} = {v};" for k, v in SHAPE["escala"].items() if k != "full")
     write(DART_DIR / "pidi_tokens.dart", f"""// {HEADER}
 
-/// Espaciado PIDI en múltiplos de {SPACE['base']} px lógicos.
+/// Espaciado PIDI (base de {SPACE['base']} px lógicos).
 abstract final class PidiSpacing {{
 {sp}
 }}
 
 /// Radios de esquina PIDI.
 abstract final class PidiRadius {{
-  /// Controles: botones, segmentados, buscador, campos y chips.
+  /// radius-100: botones, segmentados, buscador, campos, menús, snackbar y tooltip.
   static const double control = {SHAPE['control']};
+  /// radius-150: chips, combos y calendario.
+  static const double chip = {SHAPE['chip']};
+  /// radius-200: tarjetas.
+  static const double tarjeta = {SHAPE['tarjeta']};
+  /// radius-300: diálogos y hojas.
+  static const double modal = {SHAPE['modal']};
 {sc}
 }}
 
@@ -311,6 +360,26 @@ abstract final class PidiDimens {{
   static const double controlHeight = {INT['altoControl']};
   static const double textFieldHeight = {INT['altoCampoTexto']};
   static const double focusWidth = {INT['anchoFoco']};
+  static const double focusOffset = {INT['separacionFoco']};
+  static const double chipHeight = {INT['altoChip']};
+  static const double searchBarHeight = {INT['altoBuscador']};
+  static const double menuItemHeight = {INT['altoElementoMenu']};
+  static const double listItemMinHeight = {INT['altoFilaLista']};
+  static const double listItemTwoLineHeight = {INT['altoFilaLista2']};
+  static const double listItemThreeLineHeight = {INT['altoFilaLista3']};
+  static const double listItemDenseHeight = {INT['altoFilaDensa']};
+  static const double listItemCompactHeight = {INT['altoFilaCompacta']};
+  static const double circularProgressSize = {INT['tamanoProgresoCircular']};
+  static const double appBarHeight = {INT['altoBarraApp']};
+  static const double tabIndicatorHeight = {INT['grosorIndicadorPestana']};
+  static const double progressThickness = {INT['grosorProgreso']};
+  static const double scrimOpacity = {INT['opacidadVelo']};
+}}
+
+/// Textos predeterminados PIDI.
+abstract final class PidiTextos {{
+  /// Mensaje de error cuando el campo no trae uno propio.
+  static const String errorPredeterminado = '{INT['mensajeErrorPredeterminado']}';
 }}
 """)
 

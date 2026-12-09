@@ -14,7 +14,7 @@ dependencies:
     git:
       url: https://<servidor-git-interno>/pidi/pidi-m3-apps.git
       path: flutter/pidi_theme
-      ref: v1.1.1
+      ref: v1.3.0
 ```
 
 ## Usar
@@ -31,10 +31,12 @@ MaterialApp(
 ```
 
 - Colores del tema: `Theme.of(context).colorScheme.primary`, etc.
-- Colores PIDI extra (éxito, foco, texto de acción, roles fixed): `context.pidiColors.success`.
+- Colores PIDI sin rol en M3 (borde activo, foco, estados, inactivo, encabezado institucional, mensajes, roles fixed): `context.pidiColors.bordeActivo`, `context.pidiColors.successContainer`…
 - Espaciado, radios y medidas: `PidiSpacing.md`, `PidiRadius.control`, `PidiDimens.minTouchTarget`.
-- Campo con etiqueta arriba: `PidiTextField(label: 'Correo electrónico')`.
-- Todos los demás widgets de Material 3 (`FilledButton`, `OutlinedButton`, `Card`, `NavigationBar`, `SegmentedButton`, `SearchBar`, `Chip`…) ya salen con el estilo PIDI.
+- Campo con etiqueta arriba: `PidiTextField(label: 'Correo electrónico', obligatorio: true)`.
+- Anillo de foco exacto (a 3 px del contenedor): `PidiFocusRing(child: …)`.
+- Mensaje de error predeterminado: `PidiTextos.errorPredeterminado` («Ingresa un valor válido»).
+- Todos los demás widgets de Material 3 (`FilledButton`, `OutlinedButton`, `TextButton`, `Checkbox`, `Radio`, `Switch`, `Card`, `AlertDialog`, `SegmentedButton`, `SearchBar`, `FilterChip`, `TabBar`, `MenuAnchor`…) ya salen con el estilo PIDI: sin ondas, con hover y pulsado PIDI y foco de teclado visible. Tonal y Elevated no son PIDI.
 
 ## Roboto en iOS
 

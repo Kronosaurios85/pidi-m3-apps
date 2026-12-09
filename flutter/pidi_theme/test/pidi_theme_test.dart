@@ -54,24 +54,117 @@ void main() {
     });
   });
 
-  testWidgets('Los botones Text y Outlined usan accionTexto', (tester) async {
-    late BuildContext ctx;
-    await tester.pumpWidget(MaterialApp(
-      theme: PidiTheme.light,
-      home: Builder(builder: (c) {
-        ctx = c;
-        return const SizedBox();
-      }),
-    ));
-    final theme = Theme.of(ctx);
+  group('Botones (maestro XD v12)', () {
+    final theme = PidiTheme.light;
     const cafe = Color(0xFF453B30);
-    expect(theme.textButtonTheme.style!.foregroundColor!.resolve({}), cafe);
-    expect(theme.outlinedButtonTheme.style!.foregroundColor!.resolve({}), cafe);
-    // Deshabilitados no se quedan en café.
-    expect(
-      theme.textButtonTheme.style!.foregroundColor!.resolve({WidgetState.disabled}),
-      isNot(cafe),
-    );
+
+    test('Text usa accionTexto y deshabilitado no se queda en café', () {
+      final texto = theme.textButtonTheme.style!.foregroundColor!;
+      expect(texto.resolve({}), cafe);
+      expect(texto.resolve({WidgetState.disabled}), isNot(cafe));
+    });
+
+    test('Outlined: fondo blanco, borde primary y texto onSurface', () {
+      final estilo = theme.outlinedButtonTheme.style!;
+      expect(estilo.backgroundColor!.resolve({}), const Color(0xFFFFFFFF));
+      expect(estilo.foregroundColor!.resolve({}), const Color(0xFF262626));
+      expect(estilo.side!.resolve({})!.color, const Color(0xFFC5A989));
+      expect(estilo.side!.resolve({WidgetState.hovered})!.color, const Color(0xFF8A7660));
+      expect(estilo.backgroundColor!.resolve({WidgetState.hovered}), const Color(0xFFF9F6F3));
+    });
+
+    test('Filled: hover y pulsado explícitos', () {
+      final fondo = theme.filledButtonTheme.style!.backgroundColor!;
+      expect(fondo.resolve({}), const Color(0xFFC5A989));
+      expect(fondo.resolve({WidgetState.hovered}), const Color(0xFFB1987B));
+      expect(fondo.resolve({WidgetState.pressed}), const Color(0xFF9E876E));
+      expect(fondo.resolve({WidgetState.disabled}), const Color(0xFFEBEBEB));
+    });
+
+    test('Sin ripple y foco con borde de 2 px pidi-foco', () {
+      final estilo = theme.filledButtonTheme.style!;
+      expect(estilo.splashFactory, NoSplash.splashFactory);
+      expect(estilo.overlayColor!.resolve({WidgetState.pressed}), Colors.transparent);
+      final foco = estilo.side!.resolve({WidgetState.focused})!;
+      expect(foco.color, const Color(0xFF4D4A48));
+      expect(foco.width, 2);
+      expect(theme.splashFactory, NoSplash.splashFactory);
+    });
+
+    test('Radio 4 en botones', () {
+      final forma = theme.filledButtonTheme.style!.shape!.resolve({})! as RoundedRectangleBorder;
+      expect(forma.borderRadius, BorderRadius.circular(4));
+    });
+  });
+
+  group('Indicadores en pidi-borde-activo (contraste 3:1)', () {
+    final theme = PidiTheme.light;
+    const bordeActivo = Color(0xFF8A7660);
+
+    test('radio seleccionado', () {
+      expect(theme.radioTheme.fillColor!.resolve({WidgetState.selected}), bordeActivo);
+    });
+
+    test('pestaña activa y progreso', () {
+      final indicador = theme.tabBarTheme.indicator! as UnderlineTabIndicator;
+      expect(indicador.borderSide.color, bordeActivo);
+      expect(indicador.borderSide.width, 4);
+      expect(theme.progressIndicatorTheme.color, bordeActivo);
+    });
+
+    test('switch encendido con borde bordeActivo', () {
+      expect(theme.switchTheme.trackOutlineColor!.resolve({WidgetState.selected}), bordeActivo);
+      expect(theme.switchTheme.trackColor!.resolve({WidgetState.selected}), const Color(0xFFC5A989));
+    });
+  });
+
+  group('Selección beige (maestro v14)', () {
+    final theme = PidiTheme.light;
+    const beige = Color(0xFFC5A989);
+    const sobreBeige = Color(0xFF262626);
+    final sel = {WidgetState.selected};
+
+    test('segmentados: beige, hover y presionado PIDI, contenido onPrimary', () {
+      final estilo = theme.segmentedButtonTheme.style!;
+      expect(estilo.backgroundColor!.resolve(sel), beige);
+      expect(estilo.backgroundColor!.resolve({...sel, WidgetState.hovered}), const Color(0xFFB1987B));
+      expect(estilo.backgroundColor!.resolve({...sel, WidgetState.pressed}), const Color(0xFF9E876E));
+      expect(estilo.foregroundColor!.resolve(sel), sobreBeige);
+    });
+
+    test('chips, navegación y listas', () {
+      expect(theme.chipTheme.color!.resolve(sel), beige);
+      expect(theme.navigationBarTheme.indicatorColor, beige);
+      expect(theme.navigationBarTheme.iconTheme!.resolve(sel)!.color, sobreBeige);
+      expect(theme.navigationRailTheme.indicatorColor, beige);
+      expect(theme.listTileTheme.selectedTileColor, beige);
+    });
+
+    test('progreso: pista #EEE5DC e indicador #8A7660', () {
+      expect(theme.progressIndicatorTheme.linearTrackColor, const Color(0xFFEEE5DC));
+      expect(theme.progressIndicatorTheme.color, const Color(0xFF8A7660));
+    });
+  });
+
+  test('Anillo de foco a 3 px y mensaje de error PIDI', () {
+    expect(PidiDimens.focusOffset, 3);
+    expect(PidiDimens.focusWidth, 2);
+    expect(PidiTextos.errorPredeterminado, 'Ingresa un valor válido');
+  });
+
+  test('Radios PIDI: chip 6, tarjeta 8, diálogo 12', () {
+    final theme = PidiTheme.light;
+    expect((theme.chipTheme.shape! as RoundedRectangleBorder).borderRadius, BorderRadius.circular(6));
+    expect((theme.cardTheme.shape! as RoundedRectangleBorder).borderRadius, BorderRadius.circular(8));
+    expect((theme.dialogTheme.shape! as RoundedRectangleBorder).borderRadius, BorderRadius.circular(12));
+  });
+
+  test('Tipografía PIDI: títulos en Bold y sin tracking', () {
+    final t = PidiTheme.light.textTheme;
+    expect(t.headlineMedium!.fontSize, 24);
+    expect(t.headlineMedium!.fontWeight, FontWeight.w700);
+    expect(t.labelLarge!.fontWeight, FontWeight.w700);
+    expect(t.bodyLarge!.letterSpacing, 0);
   });
 
   group('PidiTextField', () {

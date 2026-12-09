@@ -1,4 +1,4 @@
-// Generado desde tokens/pidi-tokens.json v1.1.0 con tools/generar_temas.py. No editar a mano.
+// Generado desde tokens/pidi-tokens.json v1.3.0 con tools/generar_temas.py. No editar a mano.
 package mx.ine.pidi.theme
 
 import androidx.compose.material3.darkColorScheme
@@ -15,35 +15,35 @@ internal val PidiLightColorScheme = lightColorScheme(
     inversePrimary = Color(0xFFC5A989),
     secondary = Color(0xFF454247),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFE5E1E7),
+    secondaryContainer = Color(0xFFECECED),
     onSecondaryContainer = Color(0xFF181719),
     tertiary = Color(0xFFDDD4CE),
     onTertiary = Color(0xFF262626),
-    tertiaryContainer = Color(0xFFF5F2F0),
+    tertiaryContainer = Color(0xFFFCFBFA),
     onTertiaryContainer = Color(0xFF4D4A48),
     background = Color(0xFFFAFAFA),
     onBackground = Color(0xFF262626),
     surface = Color(0xFFFAFAFA),
     onSurface = Color(0xFF262626),
-    surfaceVariant = Color(0xFFDBE4EB),
+    surfaceVariant = Color(0xFFEBEBEB),
     onSurfaceVariant = Color(0xFF575453),
-    surfaceTint = Color(0xFFC5A989),
+    surfaceTint = Color(0xFFFAFAFA),
     inverseSurface = Color(0xFF121212),
-    inverseOnSurface = Color(0xFFF4F0EF),
+    inverseOnSurface = Color(0xFFFFFFFF),
     error = Color(0xFFAA1700),
     onError = Color(0xFFFFFFFF),
-    errorContainer = Color(0xFFFFDBD0),
-    onErrorContainer = Color(0xFF351000),
+    errorContainer = Color(0xFFE5B7B0),
+    onErrorContainer = Color(0xFF262626),
     outline = Color(0xFF4E5357),
     outlineVariant = Color(0xFFC5C9CC),
-    scrim = Color(0xFF000000),
-    surfaceBright = Color(0xFFFAFAFA),
-    surfaceContainer = Color(0xFFF1EDEC),
-    surfaceContainerHigh = Color(0xFFEBE7E6),
-    surfaceContainerHighest = Color(0xFFE5E2E0),
-    surfaceContainerLow = Color(0xFFF6F3F2),
+    scrim = Color(0xFF121212),
+    surfaceBright = Color(0xFFFFFFFF),
+    surfaceContainer = Color(0xFFF2F3F4),
+    surfaceContainerHigh = Color(0xFFECECED),
+    surfaceContainerHighest = Color(0xFFEBEBEB),
+    surfaceContainerLow = Color(0xFFF9FAFA),
     surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceDim = Color(0xFFDDD9D8),
+    surfaceDim = Color(0xFFE0E0E0),
 )
 
 internal val PidiDarkColorScheme = darkColorScheme(
@@ -66,7 +66,7 @@ internal val PidiDarkColorScheme = darkColorScheme(
     onSurface = Color(0xFFE5E2E0),
     surfaceVariant = Color(0xFF40484E),
     onSurfaceVariant = Color(0xFFBFC8CF),
-    surfaceTint = Color(0xFFDFC2A1),
+    surfaceTint = Color(0xFF22222C),
     inverseSurface = Color(0xFFE5E2E0),
     inverseOnSurface = Color(0xFF32302F),
     error = Color(0xFFFFB49F),
@@ -92,18 +92,52 @@ internal val PidiDarkColorScheme = darkColorScheme(
  */
 @Immutable
 data class PidiExtendedColors(
-    /** Éxito: confirmaciones y estados correctos. */
+    /** pidi-borde-activo: indicadores, iconos y trazos finos que M3 pinta en primary (radio, pestaña activa, progreso, campo enfocado, manecilla del reloj). El beige queda para rellenos. */
+    val bordeActivo: Color,
+    /** pidi-foco: anillo de foco de teclado de 2 dp, a 3 dp del contenedor visible. */
+    val foco: Color,
+    /** pidi-accion-hover: hover de la acción principal (botón Filled). */
+    val accionHover: Color,
+    /** pidi-accion-presionada: pulsado de la acción principal (botón Filled). */
+    val accionPresionada: Color,
+    /** Hover sobre superficie: botón Text, elementos clicables. */
+    val estadoHover: Color,
+    /** pidi-estado-presionado: pulsado sobre superficie. */
+    val estadoPresionado: Color,
+    /** pidi-beige-claro: fondo del botón Outlined en hover. */
+    val beigeClaro: Color,
+    /** pidi-inactivo-fondo: fondo de controles deshabilitados. */
+    val inactivoFondo: Color,
+    /** pidi-inactivo-texto: texto e iconos deshabilitados. */
+    val inactivoTexto: Color,
+    /** Texto de botón Text y enlaces (el beige primary no es para texto). */
+    val accionTexto: Color,
+    /** pidi-encabezado-app: encabezado institucional. */
+    val encabezadoApp: Color,
+    /** pidi-sobre-encabezado: texto e iconos sobre el encabezado institucional. */
+    val sobreEncabezadoApp: Color,
+    /** Mensaje informativo: fondo. */
+    val informativoFondo: Color,
+    /** Mensaje informativo: borde e icono. */
+    val informativoBorde: Color,
+    /** Mensaje informativo: texto. */
+    val informativoTexto: Color,
+    /** Mensaje de éxito: borde e icono. */
     val success: Color,
-    /** Texto o icono sobre success. */
+    /** Texto o icono sobre success (solo texto grande o iconos: contraste 3.5:1). */
     val onSuccess: Color,
-    /** Fondo de mensajes de éxito. */
+    /** Mensaje de éxito: fondo. */
     val successContainer: Color,
     /** Texto sobre successContainer. */
     val onSuccessContainer: Color,
-    /** Indicador de foco de 2 dp (contraste >= 3:1 sobre surface). */
-    val focusRing: Color,
-    /** Texto e iconos de acción sobre superficie: botones Text/Outlined y enlaces. */
-    val accionTexto: Color,
+    /** Mensaje de alerta: fondo (texto en onSurface). */
+    val alertaFondo: Color,
+    /** Mensaje de alerta: borde e icono. */
+    val alertaBorde: Color,
+    /** Mensaje de emergencia: fondo. */
+    val emergenciaFondo: Color,
+    /** Texto e iconos sobre emergenciaFondo. */
+    val sobreEmergencia: Color,
     val primaryFixed: Color,
     val onPrimaryFixed: Color,
     val primaryFixedDim: Color,
@@ -119,45 +153,79 @@ data class PidiExtendedColors(
 )
 
 internal val PidiLightExtendedColors = PidiExtendedColors(
+    bordeActivo = Color(0xFF8A7660),
+    foco = Color(0xFF4D4A48),
+    accionHover = Color(0xFFB1987B),
+    accionPresionada = Color(0xFF9E876E),
+    estadoHover = Color(0xFFEEE5DC),
+    estadoPresionado = Color(0xFFDCCBB8),
+    beigeClaro = Color(0xFFF9F6F3),
+    inactivoFondo = Color(0xFFEBEBEB),
+    inactivoTexto = Color(0xFF575453),
+    accionTexto = Color(0xFF453B30),
+    encabezadoApp = Color(0xFF181719),
+    sobreEncabezadoApp = Color(0xFFFFFFFF),
+    informativoFondo = Color(0xFFD2E7FF),
+    informativoBorde = Color(0xFF0062B8),
+    informativoTexto = Color(0xFF004A8A),
     success = Color(0xFF199A56),
     onSuccess = Color(0xFFFFFFFF),
-    successContainer = Color(0xFF87FAAE),
-    onSuccessContainer = Color(0xFF00210C),
-    focusRing = Color(0xFF453B30),
-    accionTexto = Color(0xFF453B30),
-    primaryFixed = Color(0xFFFCDEBC),
-    onPrimaryFixed = Color(0xFF271900),
-    primaryFixedDim = Color(0xFFDFC2A1),
-    onPrimaryFixedVariant = Color(0xFF584327),
-    secondaryFixed = Color(0xFFE5E1E7),
-    onSecondaryFixed = Color(0xFF1D1B1F),
-    secondaryFixedDim = Color(0xFFC9C5CB),
-    onSecondaryFixedVariant = Color(0xFF49464B),
-    tertiaryFixed = Color(0xFFEAE1DB),
-    onTertiaryFixed = Color(0xFF201A16),
-    tertiaryFixedDim = Color(0xFFCEC5BF),
-    onTertiaryFixedVariant = Color(0xFF4D4540),
+    successContainer = Color(0xFFBAECD1),
+    onSuccessContainer = Color(0xFF262626),
+    alertaFondo = Color(0xFFFDEEB0),
+    alertaBorde = Color(0xFFC6A000),
+    emergenciaFondo = Color(0xFF881200),
+    sobreEmergencia = Color(0xFFFFFFFF),
+    primaryFixed = Color(0xFFEEE5DC),
+    onPrimaryFixed = Color(0xFF453B30),
+    primaryFixedDim = Color(0xFFC5A989),
+    onPrimaryFixedVariant = Color(0xFF594C3E),
+    secondaryFixed = Color(0xFFECECED),
+    onSecondaryFixed = Color(0xFF181719),
+    secondaryFixedDim = Color(0xFFC7C6C8),
+    onSecondaryFixedVariant = Color(0xFF302E32),
+    tertiaryFixed = Color(0xFFF5F2F0),
+    onTertiaryFixed = Color(0xFF4D4A48),
+    tertiaryFixedDim = Color(0xFFDDD4CE),
+    onTertiaryFixedVariant = Color(0xFF635F5D),
 )
 
 internal val PidiDarkExtendedColors = PidiExtendedColors(
+    bordeActivo = Color(0xFFDFC2A1),
+    foco = Color(0xFFF9F6F3),
+    accionHover = Color(0xFFD1B494),
+    accionPresionada = Color(0xFFC2A787),
+    estadoHover = Color(0xFF4C381D),
+    estadoPresionado = Color(0xFF654E32),
+    beigeClaro = Color(0xFF402D12),
+    inactivoFondo = Color(0xFF2E2E2E),
+    inactivoTexto = Color(0xFF9EA1A3),
+    accionTexto = Color(0xFFDFC2A1),
+    encabezadoApp = Color(0xFF171717),
+    sobreEncabezadoApp = Color(0xFFFAFAFA),
+    informativoFondo = Color(0xFF0B2A47),
+    informativoBorde = Color(0xFF0062B8),
+    informativoTexto = Color(0xFFD2E7FF),
     success = Color(0xFF6ADD93),
     onSuccess = Color(0xFF00391B),
-    successContainer = Color(0xFF00522A),
-    onSuccessContainer = Color(0xFF87FAAE),
-    focusRing = Color(0xFFFCDEBC),
-    accionTexto = Color(0xFFDFC2A1),
-    primaryFixed = Color(0xFFFCDEBC),
-    onPrimaryFixed = Color(0xFF271900),
-    primaryFixedDim = Color(0xFFDFC2A1),
-    onPrimaryFixedVariant = Color(0xFF584327),
-    secondaryFixed = Color(0xFFE5E1E7),
-    onSecondaryFixed = Color(0xFF1D1B1F),
-    secondaryFixedDim = Color(0xFFC9C5CB),
-    onSecondaryFixedVariant = Color(0xFF49464B),
-    tertiaryFixed = Color(0xFFEAE1DB),
-    onTertiaryFixed = Color(0xFF201A16),
-    tertiaryFixedDim = Color(0xFFCEC5BF),
-    onTertiaryFixedVariant = Color(0xFF4D4540),
+    successContainer = Color(0xFF103A24),
+    onSuccessContainer = Color(0xFFE5E2E0),
+    alertaFondo = Color(0xFF3D3410),
+    alertaBorde = Color(0xFFC6A000),
+    emergenciaFondo = Color(0xFF881200),
+    sobreEmergencia = Color(0xFFFFFFFF),
+    primaryFixed = Color(0xFFEEE5DC),
+    onPrimaryFixed = Color(0xFF453B30),
+    primaryFixedDim = Color(0xFFC5A989),
+    onPrimaryFixedVariant = Color(0xFF594C3E),
+    secondaryFixed = Color(0xFFECECED),
+    onSecondaryFixed = Color(0xFF181719),
+    secondaryFixedDim = Color(0xFFC7C6C8),
+    onSecondaryFixedVariant = Color(0xFF302E32),
+    tertiaryFixed = Color(0xFFF5F2F0),
+    onTertiaryFixed = Color(0xFF4D4A48),
+    tertiaryFixedDim = Color(0xFFDDD4CE),
+    onTertiaryFixedVariant = Color(0xFF635F5D),
 )
 
 internal val LocalPidiExtendedColors = staticCompositionLocalOf { PidiLightExtendedColors }

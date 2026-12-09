@@ -26,6 +26,7 @@ class PidiTextField extends StatefulWidget {
     this.keyboardType,
     this.textInputAction,
     this.autofillHints,
+    this.obligatorio = false,
     this.onChanged,
     this.onFieldSubmitted,
     this.validator,
@@ -43,6 +44,9 @@ class PidiTextField extends StatefulWidget {
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final Iterable<String>? autofillHints;
+
+  /// Muestra un asterisco rojo junto a la etiqueta y anuncia el campo como obligatorio.
+  final bool obligatorio;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onFieldSubmitted;
   final FormFieldValidator<String>? validator;
@@ -83,14 +87,21 @@ class _PidiTextFieldState extends State<PidiTextField> {
       mainAxisSize: MainAxisSize.min,
       children: [
         ExcludeSemantics(
-          child: Text(
-            widget.label,
-            style: theme.textTheme.bodyMedium?.copyWith(color: labelColor),
+          child: Text.rich(
+            TextSpan(
+              text: widget.label,
+              children: [
+                if (widget.obligatorio)
+                  TextSpan(text: ' *', style: TextStyle(color: cs.error)),
+              ],
+            ),
+            // Etiqueta PIDI: label-medium, fija arriba de la caja.
+            style: theme.textTheme.labelMedium?.copyWith(color: labelColor),
           ),
         ),
         const SizedBox(height: PidiSpacing.xxs),
         Semantics(
-          label: widget.label,
+          label: widget.obligatorio ? '${widget.label}, obligatorio' : widget.label,
           child: TextFormField(
             controller: widget.controller,
             focusNode: widget.focusNode,

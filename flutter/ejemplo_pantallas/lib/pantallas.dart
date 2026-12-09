@@ -19,12 +19,12 @@ class Solicitud {
 }
 
 const solicitudesEjemplo = [
-  Solicitud('2027-0142', 'Constancia de domicilio', '2 dic 2026', EstadoSolicitud.aprobada),
-  Solicitud('2027-0139', 'Cambio de datos de contacto', '1 dic 2026', EstadoSolicitud.enRevision),
-  Solicitud('2027-0127', 'Reposición de comprobante', '28 nov 2026', EstadoSolicitud.pendiente),
-  Solicitud('2027-0118', 'Constancia de domicilio', '25 nov 2026', EstadoSolicitud.rechazada),
-  Solicitud('2027-0103', 'Corrección de nombre', '20 nov 2026', EstadoSolicitud.aprobada),
-  Solicitud('2027-0096', 'Cambio de datos de contacto', '18 nov 2026', EstadoSolicitud.aprobada),
+  Solicitud('2027-0142', 'Constancia de domicilio', '02/12/2026', EstadoSolicitud.aprobada),
+  Solicitud('2027-0139', 'Cambio de datos de contacto', '01/12/2026', EstadoSolicitud.enRevision),
+  Solicitud('2027-0127', 'Reposición de comprobante', '28/11/2026', EstadoSolicitud.pendiente),
+  Solicitud('2027-0118', 'Constancia de domicilio', '25/11/2026', EstadoSolicitud.rechazada),
+  Solicitud('2027-0103', 'Corrección de nombre', '20/11/2026', EstadoSolicitud.aprobada),
+  Solicitud('2027-0096', 'Cambio de datos de contacto', '18/11/2026', EstadoSolicitud.aprobada),
 ];
 
 // ------------------------------------------------------------------ Piezas comunes
@@ -405,7 +405,7 @@ class DetallePantalla extends StatelessWidget {
               const Divider(height: 1),
               dato('Folio', '2027-0142'),
               const Divider(height: 1),
-              dato('Fecha de solicitud', '2 de diciembre de 2026'),
+              dato('Fecha de solicitud', '02/12/2026'),
               const Divider(height: 1),
               dato('Modalidad', 'En línea'),
               const Divider(height: 1),
@@ -425,9 +425,9 @@ class DetallePantalla extends StatelessWidget {
           const _TituloSeccion('Seguimiento'),
           const LinearProgressIndicator(value: 1),
           const SizedBox(height: PidiSpacing.xs),
-          paso('Solicitud recibida', '2 dic 2026, 10:14', hecho: true),
-          paso('Documentos revisados', '2 dic 2026, 12:40', hecho: true),
-          paso('Solicitud aprobada', '2 dic 2026, 16:05', hecho: true),
+          paso('Solicitud recibida', '02/12/2026, 10:14', hecho: true),
+          paso('Documentos revisados', '02/12/2026, 12:40', hecho: true),
+          paso('Solicitud aprobada', '02/12/2026, 16:05', hecho: true),
           const SizedBox(height: PidiSpacing.lg),
           FilledButton.icon(
             onPressed: () {},
@@ -539,7 +539,7 @@ Future<bool?> confirmarEliminar(BuildContext context, String folio) {
       icon: Icon(Icons.delete_outline, color: cs.error),
       title: Text('¿Eliminar la solicitud $folio?'),
       content: const Text(
-        'Se borrarán sus datos y documentos. Si la necesitas después, tendrás que iniciarla de nuevo.',
+        'Se borrarán los datos y documentos de la solicitud. No podrás recuperarla.',
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')),

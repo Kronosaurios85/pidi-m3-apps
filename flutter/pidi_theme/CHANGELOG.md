@@ -1,3 +1,26 @@
+## 1.3.0
+Alineado con el maestro XD PIDI Material 3 v14 (observaciones PIDI del 8 dic 2026).
+- Anillo de foco a 3 px del contenedor visible (antes 2), con radio + 3 y 2 px en controles de radio 0.
+- Selección en beige `primary` con hover #B1987B, presionado #9E876E y contenido `onPrimary` en segmentados, chips, navegación, listas y selector de periodo (antes `primaryContainer`).
+- Progreso: pista `primaryContainer` (#EEE5DC); circular de 48 con trazo de 4.
+- Selector de hora: manecilla en `bordeActivo`.
+- Nuevas medidas de listas (56/72/88, densidades 48 y 40) y mensaje de error predeterminado «Ingresa un valor válido».
+- Contenido sobre la selección beige en `onPrimary` y texto de acción en `accionTexto` en lugar de #8A7660, que no alcanza AA como texto (pendiente de Diseño).
+- `PidiTextos.errorPredeterminado`, `PidiDimens.listItem*Height` y `circularProgressSize`.
+
+## 1.2.0
+Alineado con el maestro XD PIDI Material 3 v12 y las fichas del sistema de diseño.
+- Tema claro con los 49 roles de la biblioteca XD (antes había roles derivados): `errorContainer` #E5B7B0, `secondaryContainer` #ECECED, contenedores de superficie #FFFFFF → #EBEBEB, `scrim` #121212, roles fixed PIDI.
+- Nuevos colores PIDI en `PidiColors`: `bordeActivo`, `foco`, `accionHover`, `accionPresionada`, `estadoHover`, `estadoPresionado`, `beigeClaro`, `inactivoFondo`, `inactivoTexto`, `encabezadoApp`, `sobreEncabezadoApp` y la familia de mensajes (informativo, éxito, alerta, emergencia). Se quita `focusRing` (ahora `foco`). El éxito usa los colores PIDI (#BAECD1 y #199A56).
+- Sin ondas (ripple). Hover y pulsado con colores explícitos en botones, chips, segmentados, menús, listas y pestañas.
+- Foco de teclado con borde de 2 px `foco`. Nuevo `PidiFocusRing` para el anillo separado 2 px.
+- Botón Outlined: fondo blanco, borde `primary` y texto `onSurface`. Elevated se ve como Outlined (no es PIDI).
+- Radio seleccionado, pestaña activa, progreso, campo y buscador enfocados en `bordeActivo` (corrige el contraste 2.1:1 del radio).
+- Checkbox, switch, chips (radio 6, 32 de alto), tarjetas (radio 8, borde, sin tinte), diálogos (radio 12, `surfaceContainerHigh`, velo 32 %), menús (`surfaceContainer`, 44), snackbar, tooltip, insignias, barra de app (64), navegación y selector de fecha (radio 6) según las fichas.
+- Campos: caja blanca, borde hover `onSurface`, foco 2 px `bordeActivo`, deshabilitado `inactivoFondo`. `PidiTextField` usa `labelMedium` en la etiqueta y nuevo parámetro `obligatorio`.
+- Tipografía: escala responsiva PIDI (display 52/48/40, headline 28/24/20, títulos y botones en Bold, tracking 0).
+- Superficies sin tinte al elevarse.
+
 ## 1.1.1
 - El menú desplegable (DropdownMenu) usa la misma caja de 40 y los mismos bordes que los campos de texto; antes medía 56.
 
