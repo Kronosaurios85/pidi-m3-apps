@@ -1,86 +1,178 @@
 # PIDI Material 3 para apps
 
-Paquete para el equipo de Desarrollo de apps: lleva el sistema de diseño PIDI Material 3 (la biblioteca XD del equipo de Diseño) a **Jetpack Compose** y **Flutter**.
+El sistema de diseño **PIDI Material 3**, el de la biblioteca XD, convertido en código para las apps del INE en **Flutter** (Android y iOS) y **Jetpack Compose** (Android).
 
-## Contenido
+La idea es sencilla: lo que Diseño define en el XD (colores, tipografía, esquinas, estados de los botones) se escribe una sola vez aquí, y todas las apps lo heredan. Si mañana cambia un color, se cambia en este repo y todas las apps lo reciben al actualizarse.
 
-| Carpeta | Qué es | Para quién |
+**Versión actual: 1.3.1**, basada en el maestro XD PIDI Material 3 v14.
+
+---
+
+## Así se ven las pantallas
+
+Estas pantallas de ejemplo están hechas solo con los componentes del paquete, sin estilos a mano.
+
+| Inicio de sesión | Listado | Formulario con error | Ajustes |
+|---|---|---|---|
+| ![Inicio de sesión](docs/capturas/claro/01-inicio-sesion.png) | ![Listado](docs/capturas/claro/03-listado.png) | ![Formulario con error](docs/capturas/claro/07-formulario-con-error.png) | ![Ajustes](docs/capturas/claro/09-ajustes.png) |
+| ![Inicio de sesión en modo oscuro](docs/capturas/oscuro/01-inicio-sesion.png) | ![Listado en modo oscuro](docs/capturas/oscuro/03-listado.png) | ![Formulario con error en modo oscuro](docs/capturas/oscuro/07-formulario-con-error.png) | ![Ajustes en modo oscuro](docs/capturas/oscuro/09-ajustes.png) |
+
+Las 9 pantallas completas, en claro y en oscuro, están en [`docs/capturas`](docs/capturas): inicio de sesión, inicio, listado, estado vacío, detalle, formulario, formulario con error, confirmar eliminación y ajustes.
+
+---
+
+## Las reglas de diseño que ya vienen aplicadas
+
+Quien haga una app no tiene que acordarse de nada de esto: el paquete lo aplica solo.
+
+| Regla | Cómo se ve en la app |
+|---|---|
+| **El beige es para rellenos, no para texto** | Lo seleccionado (chips, segmentados, pestaña de la barra inferior) se rellena de beige `#C5A989` con el contenido en gris oscuro. Al pasar el cursor se oscurece a `#B1987B` y al presionar a `#9E876E`. |
+| **Los detalles finos van en café** | El radio seleccionado, la pestaña activa, la barra de progreso y el borde del campo enfocado van en `#8A7660`, que sí se distingue sobre blanco. |
+| **Sin onda al tocar** | Los botones no hacen la onda típica de Android; cambian de color al pasar el cursor y al presionar. |
+| **Foco siempre visible** | Quien navega con teclado ve un contorno alrededor del control activo, a 3 px del borde. |
+| **Esquinas PIDI** | 4 px en botones y campos · 6 en chips y calendario · 8 en tarjetas · 12 en diálogos y hojas. |
+| **Tamaños cómodos** | Botones y campos de 40 de alto, pero el área que responde al toque es de 48 para que sea fácil de tocar con el dedo. |
+| **Campos con etiqueta arriba** | La etiqueta siempre se ve arriba de la caja, no dentro. Con error, la etiqueta y el borde se ponen rojos y aparece el mensaje abajo. Si no hay mensaje propio, dice «Ingresa un valor válido». |
+| **Lectores de pantalla** | Con TalkBack o VoiceOver, cada campo se anuncia una sola vez con su nombre y su error. |
+| **Tipografía** | Roboto, títulos en Bold. |
+| **Siempre los colores PIDI** | En Android 12 o posterior, el teléfono no puede cambiar los colores de la app por los de su fondo de pantalla. |
+
+El detalle de qué componente del XD corresponde a cuál en código, y cuáles están aprobados para producción, está en el [mapa de componentes](docs/mapa-componentes.md).
+
+---
+
+## Para revisar con Diseño
+
+Aquí están las decisiones que tomó Desarrollo y que Diseño debería confirmar o corregir.
+
+### 1. Algunos colores no se alcanzaban a distinguir
+
+Para que la app sea accesible, el texto normal necesita un contraste de al menos **4.5:1** contra su fondo, y los bordes e iconos al menos **3:1**. Mientras más alto el número, mejor se lee. Estos casos de la ficha no llegaban y se resolvieron así:
+
+| Qué pide la ficha | Contraste | Qué se hizo |
 |---|---|---|
-| `tokens/pidi-tokens.json` | Fuente única: colores Light/Dark, paletas tonales, tipografía, forma, espacio, elevación e interacción | Diseño y Desarrollo |
-| `android/pidi-theme/` | Módulo de librería Android con `PidiTheme` y componentes PIDI para Compose | Desarrollo Kotlin |
-| `flutter/pidi_theme/` | Paquete Dart con `PidiTheme.light/dark` y `PidiTextField` | Desarrollo Flutter |
-| `docs/mapa-componentes.md` | Qué componente de código corresponde a cada componente de la biblioteca XD y cuáles están aprobados | Todos |
-| `flutter/ejemplo_pantallas/` | App de ejemplo con 9 pantallas completas hechas solo con componentes PIDI; también genera capturas | Desarrollo Flutter |
-| `docs/capturas/` | Capturas de esas pantallas en claro y oscuro (son de la v1.1.1: regenerarlas con `flutter test test/capturas_test.dart`) | Todos |
-| `docs/instrucciones-ia.md` | Reglas para que un asistente de IA genere pantallas PIDI | Desarrollo |
-| `tools/` | Scripts que construyen los tokens y generan los temas | Quien mantenga el sistema |
+| Texto café `#8A7660` sobre la selección beige (chips, segmentados) | 1.9 (casi no se lee) | Texto en gris oscuro `#262626` (6.8) |
+| Texto café `#8A7660` en la pestaña activa | 4.2 | Texto en gris oscuro; la rayita y el icono sí van en café |
+| Texto café `#8A7660` en el botón de texto | 4.2 | Texto en café oscuro `#453B30` (10.5) |
+| Borde beige del checkbox marcado sobre blanco | 2.2 | Relleno beige con borde café `#8A7660` |
+| Borde e icono amarillo de las alertas `#C6A000` | 2.1 | Amarillo más oscuro `#907400` (3.9) |
+| Borde e icono azul de los avisos en modo oscuro `#0062B8` | 2.4 | Azul más claro `#81AAFF` (6.4) |
 
-## Inicio rápido
+### 2. El modo oscuro es una propuesta
 
-**Compose**
-```kotlin
-PidiTheme {
-    PidiFilledButton(onClick = { /* … */ }) { Text("Guardar") }
-}
+PIDI todavía no define un modo oscuro, así que se armó uno a partir de los colores PIDI y del fondo `#22222C`. En este modo, las tarjetas, los menús y las hojas son un poco más claros que el fondo, para que se distingan. **No coincide con el modo oscuro del maestro XD**, donde los contenedores son más oscuros que el fondo. Hace falta que Diseño decida cuál de los dos va.
+
+### 3. Otros puntos
+
+- **Barra de navegación inferior:** la ficha la marca como faltante en PIDI, pero es lo normal en apps móviles y las pantallas de ejemplo la usan.
+- **Verde de éxito `#199A56`:** con texto blanco encima llega a 3.5, así que sirve para iconos, bordes y texto grande, pero no para texto normal.
+- **Colores calculados:** en [`tokens/pidi-tokens.json`](tokens/pidi-tokens.json), cada color dice si viene del XD (`"origen": "pidi"`) o si se calculó a partir de la paleta PIDI (`"origen": "derivado"`). Los derivados son los que hay que validar.
+
+---
+
+## Para desarrollo
+
+<details>
+<summary><strong>Instalar en Flutter</strong></summary>
+
+Requiere Flutter 3.47 o posterior (el equipo usa 3.50). En el `pubspec.yaml` de la app:
+
+```yaml
+dependencies:
+  material_ui: ^1.12.0
+  pidi_theme:
+    git:
+      url: https://github.com/forozco/pidi-m3-apps.git
+      path: flutter/pidi_theme
+      ref: v1.3.1
 ```
 
-**Flutter**
 ```dart
 import 'package:material_ui/material_ui.dart';
 import 'package:pidi_theme/pidi_theme.dart';
 
-MaterialApp(theme: PidiTheme.light, darkTheme: PidiTheme.dark, home: const MiPantalla());
+MaterialApp(
+  theme: PidiTheme.light,
+  darkTheme: PidiTheme.dark,
+  home: const MiPantalla(),
+);
 ```
 
-Más detalle en el README de cada librería.
+Todos los widgets de Material salen con el estilo PIDI. Para los campos de texto usa `PidiTextField`. Detalle en el [README de Flutter](flutter/pidi_theme/README.md).
 
-## Cómo se mantiene
+</details>
 
-1. Diseño cambia un valor (por ejemplo, un color) en `tokens/pidi-tokens.json`. Si cambia una clave o un color base PIDI, se edita `tools/construir_tokens.py` y se ejecuta.
-2. Se ejecuta `python3 tools/generar_temas.py` (Python 3, sin dependencias).
-3. Se sube la versión de las dos librerías y se publican. Todas las apps reciben el cambio al actualizar la dependencia.
+<details>
+<summary><strong>Instalar en Jetpack Compose</strong></summary>
 
-## Origen de los valores
+Requiere Android Gradle Plugin 9 y `compileSdk` 37.1 o mayor. Copia la carpeta [`android/pidi-theme`](android/pidi-theme) junto al módulo `app`:
 
-Desde la versión 1.3.0 el paquete sigue el **maestro XD PIDI Material 3 v14** (observaciones PIDI del 8 dic 2026) y las fichas del sistema de diseño (`docs/sistema-diseno` del proyecto de Diseño):
+```kotlin
+// settings.gradle.kts
+include(":pidi-theme")
 
-- **Tema claro:** los 49 roles salen de la tabla de la biblioteca XD. Ningún color del tema claro es derivado.
-- **Colores PIDI sin rol en M3:** `bordeActivo`, `foco`, hover y pulsado, inactivo, encabezado institucional y la familia de mensajes.
-- **Estados:** sin ondas (ripple); hover y pulsado con colores explícitos; foco con anillo de 2 px a 3 px del contenedor.
-- **Selección:** beige `#C5A989` (hover #B1987B, presionado #9E876E) con contenido `onPrimary`; indicadores, iconos y trazos en `#8A7660`.
-- **Tipografía:** escala responsiva PIDI (títulos en Bold, tracking 0).
-- **Forma:** 4 · 6 · 8 · 12 px.
+// app/build.gradle.kts
+dependencies {
+    implementation(project(":pidi-theme"))
+}
+```
 
-Cada color en `pidi-tokens.json` indica su `origen`:
-- **pidi:** definido por PIDI o por el maestro XD.
-- **derivado:** calculado con las reglas de tono de Material 3 sobre las paletas PIDI. Diseño debe validarlo.
+```kotlin
+setContent {
+    PidiTheme {
+        PidiFilledButton(onClick = { /* … */ }) { Text("Guardar") }
+    }
+}
+```
 
-El tema **Dark** es una propuesta: PIDI no define tema oscuro. Se calcula con las reglas de tono de Material 3 sobre las paletas PIDI; el único valor fijo es el fondo `#22222C`, y las superficies (tarjetas, menús, hojas) se aclaran a partir de él con su mismo tono. **No coincide con el tema Dark del maestro XD**, que tiene contenedores más oscuros que el fondo; hay que actualizar el maestro o volver a esta tabla cuando Diseño decida.
+Usa los componentes `Pidi*` para botones, selección y campos, y `PidiDefaults` para darle color PIDI al resto. Detalle en el [README de Android](android/pidi-theme/README.md).
 
-## Versiones
+</details>
 
-- Flutter 3.47 o posterior (el equipo usa 3.50). Material se importa de `package:material_ui/material_ui.dart`: desde Flutter 3.47, `package:flutter/material.dart` está obsoleto.
-- Android Gradle Plugin 9 y Compose BOM 2026.12.00 (ver el README de `android/pidi-theme` si el proyecto sigue en AGP 8).
+<details>
+<summary><strong>Qué hay en cada carpeta</strong></summary>
 
-## Pendientes de validar con Diseño
+| Carpeta | Qué es |
+|---|---|
+| [`flutter/pidi_theme`](flutter/pidi_theme) | Paquete Flutter |
+| [`android/pidi-theme`](android/pidi-theme) | Módulo Android para Compose |
+| [`flutter/ejemplo_pantallas`](flutter/ejemplo_pantallas) | App de ejemplo con las 9 pantallas; también genera las capturas |
+| [`docs/mapa-componentes.md`](docs/mapa-componentes.md) | Componente del XD → componente en código, y cuáles están aprobados |
+| [`docs/instrucciones-ia.md`](docs/instrucciones-ia.md) | Reglas para que un asistente de IA haga pantallas PIDI (se copia como `CLAUDE.md` en la app) |
+| [`tokens/pidi-tokens.json`](tokens/pidi-tokens.json) | Todos los colores, tipografía, esquinas y medidas en un solo archivo |
+| [`tools`](tools) | Scripts que generan el código de las dos librerías a partir de los tokens |
 
-**Contraste del contenido en `#8A7660` (maestro v14).** La regla «el contenido nunca va en beige» pide texto, iconos y trazos en `#8A7660`. El paquete la aplica a indicadores, iconos y trazos (necesitan 3:1), pero no en tres casos donde el texto no alcanza AA (4.5:1):
+</details>
 
-| Caso de la ficha | Contraste | Qué hace el paquete |
-|---|---|---|
-| Texto e iconos `#8A7660` sobre la selección beige (segmentados, chips) | 1.9:1 | `onPrimary` #262626 (6.8:1) |
-| Texto de pestaña activa en `#8A7660` sobre el fondo | 4.2:1 | `onSurface` #262626; indicador e icono sí en `#8A7660` |
-| Texto del botón Text en `#8A7660` | 4.2–4.3:1 | `accionTexto` #453B30 (10.5:1) |
+<details>
+<summary><strong>Cambiar un color o una medida</strong></summary>
 
-Otros pendientes:
-- Tema oscuro completo (propuesta; no coincide con el Dark del maestro XD), en especial el fondo `#22222C` junto a textos cálidos, y sus colores de estado, selección e indicadores (derivados).
-- Barra de navegación inferior: la ficha la marca como faltante en PIDI, pero es el patrón de Material para apps móviles.
-- `success` (#199A56) como color de texto o con texto blanco tiene contraste 3.5:1: sirve para iconos, bordes y texto grande.
-- Anillo de foco: en Flutter el tema lo dibuja como borde del control; el anillo a 3 px de la ficha requiere `PidiFocusRing`.
-- Bordes e iconos de mensajes (1.3.1): dos colores PIDI no llegaban al 3:1 que piden y se cambiaron por tonos derivados de su mismo matiz.
+1. Cambia el valor en `tools/construir_tokens.py` y ejecútalo. Eso reescribe `tokens/pidi-tokens.json`.
+2. Ejecuta `python3 tools/generar_temas.py`. Eso reescribe el código de Flutter y de Compose, así que las dos plataformas quedan iguales.
+3. Sube la versión en `flutter/pidi_theme/pubspec.yaml` y `android/pidi-theme/build.gradle.kts`, anota el cambio en los dos `CHANGELOG.md` y crea el tag `vX.Y.Z`.
 
-  | Color | Antes | Contraste | Ahora | Contraste |
-  |---|---|---|---|---|
-  | `alertaBorde` claro, sobre `alertaFondo` #FDEEB0 | #C6A000 | 2.1:1 | #907400 | 3.9:1 |
-  | `informativoBorde` oscuro, sobre `informativoFondo` #0B2A47 | #0062B8 | 2.4:1 | #81AAFF | 6.4:1 |
-- Checkbox marcado (1.3.1): relleno beige con borde `#8A7660`. Con el borde beige, el contorno sobre blanco daba 2.2:1.
+No edites a mano los archivos que dicen «Generado» en la primera línea.
+
+</details>
+
+<details>
+<summary><strong>Pruebas y capturas</strong></summary>
+
+```bash
+cd flutter/pidi_theme && flutter analyze && flutter test
+```
+
+La librería de Android se compila en GitHub Actions con el workflow [Compilar Android](.github/workflows/android.yml). Solo corre a mano, desde la pestaña Actions o con `gh workflow run android.yml`.
+
+Para regenerar las capturas:
+
+```bash
+cd flutter/ejemplo_pantallas
+flutter test test/capturas_test.dart --update-goldens
+cp -r test/capturas/* ../../docs/capturas/
+```
+
+</details>
+
+Historial de cambios: [Flutter](flutter/pidi_theme/CHANGELOG.md) · [Android](android/pidi-theme/CHANGELOG.md)

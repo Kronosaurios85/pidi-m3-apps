@@ -23,7 +23,7 @@ dependencies {
 implementation("mx.ine.pidi:pidi-theme:1.3.1")
 ```
 
-El módulo está escrito para Android Gradle Plugin 9 (Kotlin integrado). En AGP 8, agrega `id("org.jetbrains.kotlin.android")` en `plugins`. Antes de compilar, ajusta en `build.gradle.kts` las versiones de `compileSdk`, `minSdk` y el Compose BOM a las que ya usa el equipo.
+El módulo está escrito para Android Gradle Plugin 9 (Kotlin integrado). En AGP 8, agrega `id("org.jetbrains.kotlin.android")` en `plugins`. Con el Compose BOM 2026.12.00, `compileSdk` debe ser 37.1 o mayor. Si el equipo usa otro BOM, ajusta en `build.gradle.kts` el BOM, `compileSdk` y `minSdk`.
 
 ## Usar
 
