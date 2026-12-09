@@ -1,4 +1,4 @@
-// Generado desde tokens/pidi-tokens.json v1.3.0 con tools/generar_temas.py. No editar a mano.
+// Generado desde tokens/pidi-tokens.json v1.3.1 con tools/generar_temas.py. No editar a mano.
 import 'package:material_ui/material_ui.dart';
 
 const ColorScheme pidiLightColorScheme = ColorScheme(
@@ -199,7 +199,7 @@ class PidiColors extends ThemeExtension<PidiColors> {
     successContainer: Color(0xFFBAECD1),
     onSuccessContainer: Color(0xFF262626),
     alertaFondo: Color(0xFFFDEEB0),
-    alertaBorde: Color(0xFFC6A000),
+    alertaBorde: Color(0xFF907400),
     emergenciaFondo: Color(0xFF881200),
     sobreEmergencia: Color(0xFFFFFFFF),
   );
@@ -218,7 +218,7 @@ class PidiColors extends ThemeExtension<PidiColors> {
     encabezadoApp: Color(0xFF171717),
     sobreEncabezadoApp: Color(0xFFFAFAFA),
     informativoFondo: Color(0xFF0B2A47),
-    informativoBorde: Color(0xFF0062B8),
+    informativoBorde: Color(0xFF81AAFF),
     informativoTexto: Color(0xFFD2E7FF),
     success: Color(0xFF6ADD93),
     onSuccess: Color(0xFF00391B),

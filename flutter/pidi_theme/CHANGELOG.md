@@ -1,3 +1,11 @@
+## 1.3.1
+Correcciones de contraste y paridad con Compose.
+- Checkbox marcado: borde en `bordeActivo` (#8A7660). El beige sobre blanco daba 2.2:1 y el contorno de un control pide 3:1. El relleno sigue en beige.
+- `alertaBorde` claro #C6A000 → #907400 (2.1:1 → 3.9:1 sobre `alertaFondo`) e `informativoBorde` oscuro #0062B8 → #81AAFF (2.4:1 → 6.4:1 sobre `informativoFondo`). Tonos derivados del mismo matiz: pendiente de Diseño.
+- `PidiTextField`: nuevo parámetro `error`. Con `error: true` sin `errorText`, o cuando el `validator` devuelve una cadena vacía, muestra y anuncia `PidiTextos.errorPredeterminado` («Ingresa un valor válido»), igual que en Compose.
+- Capturas de `docs/capturas` regeneradas con el aspecto de la 1.3 (antes eran las de la 1.1.1).
+- Pruebas del checkbox, del contraste de los mensajes y del error predeterminado.
+
 ## 1.3.0
 Alineado con el maestro XD PIDI Material 3 v14 (observaciones PIDI del 8 dic 2026).
 - Anillo de foco a 3 px del contenedor visible (antes 2), con radio + 3 y 2 px en controles de radio 0.

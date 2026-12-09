@@ -1,7 +1,7 @@
 {
   "$schema": "pidi-m3-tokens/1.0",
   "nombre": "PIDI Material 3",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "fuente": "Maestro XD PIDI Material 3 v14 (observaciones PIDI del 8 dic 2026) y fichas del sistema de diseño.",
   "descripcion": "Tokens de diseño PIDI Material 3 para apps (Jetpack Compose y Flutter). Fuente única: los temas se generan con tools/generar_temas.py.",
   "origenes": {
@@ -674,8 +674,8 @@
           "origen": "pidi"
         },
         "alertaBorde": {
-          "valor": "#C6A000",
-          "origen": "pidi"
+          "valor": "#907400",
+          "origen": "derivado"
         },
         "emergenciaFondo": {
           "valor": "#881200",
@@ -740,8 +740,8 @@
           "origen": "pidi"
         },
         "informativoBorde": {
-          "valor": "#0062B8",
-          "origen": "pidi"
+          "valor": "#81AAFF",
+          "origen": "derivado"
         },
         "informativoTexto": {
           "valor": "#D2E7FF",

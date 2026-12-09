@@ -112,6 +112,12 @@ void main() {
       expect(theme.progressIndicatorTheme.color, bordeActivo);
     });
 
+    test('checkbox marcado con borde bordeActivo (el beige da 2.2:1)', () {
+      final borde = theme.checkboxTheme.side as WidgetStateBorderSide;
+      expect(borde.resolve({WidgetState.selected})!.color, bordeActivo);
+      expect(theme.checkboxTheme.fillColor!.resolve({WidgetState.selected}), const Color(0xFFC5A989));
+    });
+
     test('switch encendido con borde bordeActivo', () {
       expect(theme.switchTheme.trackOutlineColor!.resolve({WidgetState.selected}), bordeActivo);
       expect(theme.switchTheme.trackColor!.resolve({WidgetState.selected}), const Color(0xFFC5A989));
@@ -245,6 +251,50 @@ void main() {
       await tester.pump();
       await tester.pump();
       expect(colorEtiqueta(), isNot(error));
+    });
+  });
+
+  group('Contraste de bordes e iconos de mensajes (3:1)', () {
+    double contraste(Color a, Color b) {
+      final la = a.computeLuminance(), lb = b.computeLuminance();
+      return ((la > lb ? la : lb) + 0.05) / ((la > lb ? lb : la) + 0.05);
+    }
+
+    for (final (nombre, pidi) in [('claro', PidiColors.light), ('oscuro', PidiColors.dark)]) {
+      test(nombre, () {
+        expect(contraste(pidi.informativoBorde, pidi.informativoFondo), greaterThanOrEqualTo(3));
+        expect(contraste(pidi.alertaBorde, pidi.alertaFondo), greaterThanOrEqualTo(3));
+      });
+    }
+  });
+
+  group('PidiTextField sin texto de error propio', () {
+    Widget app(Widget campo) =>
+        MaterialApp(theme: PidiTheme.light, home: Scaffold(body: campo));
+
+    testWidgets('con error: true muestra «Ingresa un valor válido»', (tester) async {
+      await tester.pumpWidget(app(const PidiTextField(label: 'Nombre', error: true)));
+      expect(find.text(PidiTextos.errorPredeterminado), findsOneWidget);
+      expect(
+        tester.widget<Text>(find.text('Nombre')).style!.color,
+        PidiTheme.light.colorScheme.error,
+      );
+    });
+
+    testWidgets('el validator que devuelve cadena vacía usa el mensaje PIDI', (tester) async {
+      final form = GlobalKey<FormState>();
+      await tester.pumpWidget(app(Form(
+        key: form,
+        child: PidiTextField(label: 'Nombre', validator: (v) => (v ?? '').isEmpty ? '' : null),
+      )));
+      expect(form.currentState!.validate(), isFalse);
+      await tester.pump();
+      expect(find.text(PidiTextos.errorPredeterminado), findsOneWidget);
+    });
+
+    testWidgets('sin error no muestra nada', (tester) async {
+      await tester.pumpWidget(app(const PidiTextField(label: 'Nombre')));
+      expect(find.text(PidiTextos.errorPredeterminado), findsNothing);
     });
   });
 

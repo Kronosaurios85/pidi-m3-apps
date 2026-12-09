@@ -77,3 +77,10 @@ Otros pendientes:
 - Barra de navegación inferior: la ficha la marca como faltante en PIDI, pero es el patrón de Material para apps móviles.
 - `success` (#199A56) como color de texto o con texto blanco tiene contraste 3.5:1: sirve para iconos, bordes y texto grande.
 - Anillo de foco: en Flutter el tema lo dibuja como borde del control; el anillo a 3 px de la ficha requiere `PidiFocusRing`.
+- Bordes e iconos de mensajes (1.3.1): dos colores PIDI no llegaban al 3:1 que piden y se cambiaron por tonos derivados de su mismo matiz.
+
+  | Color | Antes | Contraste | Ahora | Contraste |
+  |---|---|---|---|---|
+  | `alertaBorde` claro, sobre `alertaFondo` #FDEEB0 | #C6A000 | 2.1:1 | #907400 | 3.9:1 |
+  | `informativoBorde` oscuro, sobre `informativoFondo` #0B2A47 | #0062B8 | 2.4:1 | #81AAFF | 6.4:1 |
+- Checkbox marcado (1.3.1): relleno beige con borde `#8A7660`. Con el borde beige, el contorno sobre blanco daba 2.2:1.

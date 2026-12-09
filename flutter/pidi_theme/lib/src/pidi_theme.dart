@@ -279,7 +279,8 @@ abstract final class PidiTheme {
         side: WidgetStateBorderSide.resolveWith((s) {
           if (deshabilitado(s)) return BorderSide(color: textoInactivo, width: 2);
           if (s.contains(WidgetState.error)) return BorderSide(color: cs.error, width: 2);
-          if (s.contains(WidgetState.selected)) return BorderSide(color: cs.primary, width: 2);
+          // Borde en bordeActivo: el beige sobre blanco da 2.2:1 y el contorno pide 3:1.
+          if (s.contains(WidgetState.selected)) return BorderSide(color: pidi.bordeActivo, width: 2);
           return BorderSide(color: cs.outline, width: 2);
         }),
         overlayColor: porEstado(

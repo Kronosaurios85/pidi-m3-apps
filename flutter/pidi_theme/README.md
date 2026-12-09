@@ -12,9 +12,9 @@ Mientras no exista un repositorio de paquetes interno, agrégalo desde Git o des
 dependencies:
   pidi_theme:
     git:
-      url: https://<servidor-git-interno>/pidi/pidi-m3-apps.git
+      url: https://github.com/forozco/pidi-m3-apps.git
       path: flutter/pidi_theme
-      ref: v1.3.0
+      ref: v1.3.1
 ```
 
 ## Usar

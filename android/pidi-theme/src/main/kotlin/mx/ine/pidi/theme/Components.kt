@@ -253,7 +253,11 @@ fun PidiRadioButton(
     )
 }
 
-/** Checkbox PIDI: seleccionado en primary con marca onPrimary; sin seleccionar con borde outline. */
+/**
+ * Checkbox PIDI: seleccionado con relleno primary, borde `bordeActivo` y marca onPrimary;
+ * sin seleccionar con borde outline. El borde va en `bordeActivo` porque el beige sobre
+ * blanco da 2.2:1 y el contorno de un control pide 3:1.
+ */
 @Composable
 fun PidiCheckbox(
     checked: Boolean,
@@ -275,7 +279,7 @@ fun PidiCheckbox(
             disabledCheckedColor = pidi.inactivoFondo,
             disabledUncheckedColor = pidi.inactivoTexto,
             disabledIndeterminateColor = pidi.inactivoFondo,
-        ),
+        ).copy(checkedBorderColor = pidi.bordeActivo),
     )
 }
 

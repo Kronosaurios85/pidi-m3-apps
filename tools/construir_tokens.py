@@ -18,7 +18,7 @@ from pathlib import Path
 
 from color_lab import hex_to_lab, tone
 
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 
 KEYS = {
     "primary": "#C5A989",
@@ -132,7 +132,8 @@ extended = {
         "successContainer": ("#BAECD1", P),     # éxito: fondo
         "onSuccessContainer": ("#262626", P),
         "alertaFondo": ("#FDEEB0", P),
-        "alertaBorde": ("#C6A000", P),
+        # #C6A000 da 2.1:1 sobre alertaFondo (borde e icono piden 3:1). Revisar con Diseño.
+        "alertaBorde": (tone("#C6A000", 50), D),
         "emergenciaFondo": ("#881200", P),
         "sobreEmergencia": ("#FFFFFF", P),
     },
@@ -150,7 +151,8 @@ extended = {
         "encabezadoApp": ("#171717", P),
         "sobreEncabezadoApp": ("#FAFAFA", P),
         "informativoFondo": ("#0B2A47", P),
-        "informativoBorde": ("#0062B8", P),
+        # #0062B8 da 2.4:1 sobre el fondo oscuro (borde e icono piden 3:1). Revisar con Diseño.
+        "informativoBorde": (tone("#0062B8", 70), D),
         "informativoTexto": ("#D2E7FF", P),
         "success": (T("success", 80), D),
         "onSuccess": (T("success", 20), D),

@@ -11,6 +11,10 @@ import 'pidi_tokens.dart';
 ///
 /// La etiqueta se pinta de rojo tanto con [errorText] como cuando el [validator]
 /// de un [Form] devuelve un error.
+///
+/// Error sin texto propio: con [error] en `true` y sin [errorText], o cuando el
+/// [validator] devuelve una cadena vacía, se muestra y se anuncia
+/// [PidiTextos.errorPredeterminado] («Ingresa un valor válido»), igual que en Compose.
 class PidiTextField extends StatefulWidget {
   const PidiTextField({
     super.key,
@@ -21,6 +25,7 @@ class PidiTextField extends StatefulWidget {
     this.hintText,
     this.helperText,
     this.errorText,
+    this.error = false,
     this.enabled = true,
     this.obscureText = false,
     this.keyboardType,
@@ -39,6 +44,9 @@ class PidiTextField extends StatefulWidget {
   final String? hintText;
   final String? helperText;
   final String? errorText;
+
+  /// Marca el campo con error aunque no traiga [errorText].
+  final bool error;
   final bool enabled;
   final bool obscureText;
   final TextInputType? keyboardType;
@@ -60,7 +68,8 @@ class _PidiTextFieldState extends State<PidiTextField> {
   String? _errorDeValidacion;
 
   String? _validar(String? valor) {
-    final error = widget.validator?.call(valor);
+    var error = widget.validator?.call(valor);
+    if (error != null && error.isEmpty) error = PidiTextos.errorPredeterminado;
     if (error != _errorDeValidacion) {
       // El validator corre durante la construcción del Form: se repinta la etiqueta
       // en el siguiente cuadro.
@@ -75,7 +84,10 @@ class _PidiTextFieldState extends State<PidiTextField> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final hayError = widget.errorText != null || _errorDeValidacion != null;
+    final textoError = widget.errorText != null && widget.errorText!.isNotEmpty
+        ? widget.errorText
+        : (widget.error || widget.errorText != null ? PidiTextos.errorPredeterminado : null);
+    final hayError = textoError != null || _errorDeValidacion != null;
     final labelColor = hayError
         ? cs.error
         : widget.enabled
@@ -118,7 +130,7 @@ class _PidiTextFieldState extends State<PidiTextField> {
             decoration: InputDecoration(
               hintText: widget.hintText,
               helperText: widget.helperText,
-              errorText: widget.errorText,
+              errorText: textoError,
               constraints: const BoxConstraints(minHeight: PidiDimens.textFieldHeight),
             ),
           ),
