@@ -2,7 +2,7 @@
 
 El sistema de diseño **PIDI Material 3**, el de la biblioteca XD, convertido en código para las apps del INE en **Flutter** (Android y iOS) y **Jetpack Compose** (Android).
 
-La idea es sencilla: lo que Diseño define en el XD (colores, tipografía, esquinas, estados de los botones) se escribe una sola vez aquí, y todas las apps lo heredan. Si mañana cambia un color, se cambia en este repo y todas las apps lo reciben al actualizarse.
+La idea es sencilla: lo que UX define en el XD (colores, tipografía, esquinas, estados de los botones) se escribe una sola vez aquí, y todas las apps lo heredan. Si mañana cambia un color, se cambia en este repo y todas las apps lo reciben al actualizarse.
 
 **Versión actual: 1.3.1**, basada en el maestro XD PIDI Material 3 v14.
 
@@ -42,9 +42,9 @@ El detalle de qué componente del XD corresponde a cuál en código, y cuáles e
 
 ---
 
-## Para revisar con Diseño
+## Para revisar con UX
 
-Aquí están las decisiones que tomó Desarrollo y que Diseño debería confirmar o corregir.
+Aquí están las decisiones que tomó Desarrollo y que UX debería confirmar o corregir.
 
 ### 1. Algunos colores no se alcanzaban a distinguir
 
@@ -61,7 +61,7 @@ Para que la app sea accesible, el texto normal necesita un contraste de al menos
 
 ### 2. El modo oscuro es una propuesta
 
-PIDI todavía no define un modo oscuro, así que se armó uno a partir de los colores PIDI y del fondo `#22222C`. En este modo, las tarjetas, los menús y las hojas son un poco más claros que el fondo, para que se distingan. **No coincide con el modo oscuro del maestro XD**, donde los contenedores son más oscuros que el fondo. Hace falta que Diseño decida cuál de los dos va.
+PIDI todavía no define un modo oscuro, así que se armó uno a partir de los colores PIDI y del fondo `#22222C`. En este modo, las tarjetas, los menús y las hojas son un poco más claros que el fondo, para que se distingan. **No coincide con el modo oscuro del maestro XD**, donde los contenedores son más oscuros que el fondo. Hace falta que UX decida cuál de los dos va.
 
 ### 3. Otros puntos
 
