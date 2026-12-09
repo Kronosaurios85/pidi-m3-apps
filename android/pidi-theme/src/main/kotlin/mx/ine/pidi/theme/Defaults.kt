@@ -122,12 +122,12 @@ object PidiDefaults {
             selectorColor = pidi.bordeActivo,
             containerColor = scheme.surfaceContainerHigh,
             timeSelectorSelectedContainerColor = scheme.primaryContainer,
-            timeSelectorUnselectedContainerColor = scheme.surfaceContainerHighest,
+            timeSelectorContainerColor = scheme.surfaceContainerHighest,
             timeSelectorSelectedContentColor = scheme.onPrimaryContainer,
-            timeSelectorUnselectedContentColor = scheme.onSurface,
+            timeSelectorContentColor = scheme.onSurface,
             periodSelectorSelectedContainerColor = scheme.primary,
             periodSelectorSelectedContentColor = scheme.onPrimary,
-            periodSelectorUnselectedContainerColor = Color.Transparent,
+            periodSelectorContainerColor = Color.Transparent,
         )
     }
 }

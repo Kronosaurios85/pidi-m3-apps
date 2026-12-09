@@ -1,6 +1,7 @@
 ## 1.3.1
 Correcciones de contraste y de compilación.
 - `compileSdk` 37.1: el Compose BOM 2026.12.00 (Material3 1.5.0, Compose 1.13.1) exige compilar contra Android 37.1; con 36 falla `checkReleaseAarMetadata`.
+- `PidiDefaults.timePickerColors()`: nombres de parámetros de Material3 1.5.0 (`timeSelectorContainerColor`, `timeSelectorContentColor`, `periodSelectorContainerColor`); los anteriores con «Unselected» ya no existen y no compilaba.
 - `PidiCheckbox` marcado: borde en `bordeActivo` (#8A7660). El beige sobre blanco daba 2.2:1 y el contorno de un control pide 3:1. El relleno sigue en beige.
 - `alertaBorde` claro #C6A000 → #907400 (2.1:1 → 3.9:1 sobre `alertaFondo`) e `informativoBorde` oscuro #0062B8 → #81AAFF (2.4:1 → 6.4:1 sobre `informativoFondo`). Tonos derivados del mismo matiz: pendiente de Diseño.
 
