@@ -11,7 +11,10 @@ plugins {
 
 android {
     namespace = "mx.ine.pidi.theme"
-    compileSdk = 37
+    // Compose BOM 2026.12.00 pide compilar contra Android 37.1 (versión menor de API).
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         minSdk = 24
